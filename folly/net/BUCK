@@ -1,0 +1,2 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "network_socket", actual = "//folly:folly", visibility = ["PUBLIC"])

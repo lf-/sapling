@@ -1,0 +1,5 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "array", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "evicting_cache_map", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "f14_hash", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "fbvector", actual = "//folly:folly", visibility = ["PUBLIC"])

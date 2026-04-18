@@ -1,0 +1,3 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "base", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "parallel_map", actual = "//folly:folly", visibility = ["PUBLIC"])

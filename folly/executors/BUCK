@@ -1,0 +1,8 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "cpu_thread_pool_executor", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "function_scheduler", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "global_executor", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "manual_executor", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "queued_immediate_executor", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "sequenced_executor", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "serial_executor", actual = "//folly:folly", visibility = ["PUBLIC"])

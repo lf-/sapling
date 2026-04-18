@@ -1,0 +1,4 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "init", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "logging", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "log_level", actual = "//folly:folly", visibility = ["PUBLIC"])

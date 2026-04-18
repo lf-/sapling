@@ -1,0 +1,6 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "hardware_concurrency", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "memory_mapping", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "pid", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "thread_id", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "thread_name", actual = "//folly:folly", visibility = ["PUBLIC"])

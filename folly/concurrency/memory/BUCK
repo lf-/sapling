@@ -1,0 +1,3 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "atomic_read_mostly_main_ptr", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "read_mostly_shared_ptr", actual = "//folly:folly", visibility = ["PUBLIC"])

@@ -1,0 +1,5 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "collect", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "gtest_helpers", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "invoke", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "task", actual = "//folly:folly", visibility = ["PUBLIC"])

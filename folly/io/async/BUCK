@@ -1,0 +1,7 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "async_base", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "async_signal_handler", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "async_socket", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "event_base_thread", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "scoped_event_base_thread", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "server_socket", actual = "//folly:folly", visibility = ["PUBLIC"])

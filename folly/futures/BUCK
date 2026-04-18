@@ -1,0 +1,4 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "core", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "future_splitter", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "shared_promise", actual = "//folly:folly", visibility = ["PUBLIC"])

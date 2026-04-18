@@ -1,0 +1,5 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "baton", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "call_once", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "distributed_mutex", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "lifo_sem", actual = "//folly:folly", visibility = ["PUBLIC"])

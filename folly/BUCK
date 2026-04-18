@@ -1,33 +1,56 @@
 load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
 
-# One pkg-config-backed folly lib; every //folly:<subtarget> alias points here.
+# One pkg-config-backed folly lib; every //folly[/...]:<name> alias points here.
 external_pkgconfig_library(
     name = "folly",
     package = "libfolly",
     visibility = ["PUBLIC"],
 )
 
-# Aliases used by BUCK files across the tree. Add here as more surface appears.
-_FOLLY_SUBLIBS = [
-    "range",
+# Root-level //folly:<name> aliases referenced from BUCK files in the tree.
+_SUBLIBS = [
+    "benchmark",
+    "benchmark_util",
+    "cancellation_token",
     "conv",
+    "c_portability",
+    "cpp_attributes",
+    "demangle",
     "exception",
-    "synchronized",
-    "memory",
+    "exception_string",
+    "exception_wrapper",
+    "executor",
+    "expected",
+    "fbstring",
+    "fbvector",
+    "file",
+    "file_util",
     "format",
-    "utility",
-    "optional",
-    "string",
+    "function",
+    "intrusive_list",
+    "likely",
+    "map_util",
+    "memory",
+    "micro_lock",
+    "network_address",
+    "overload",
+    "portability",
     "preprocessor",
+    "random",
+    "range",
     "scope_guard",
-    "traits",
+    "shared_mutex",
+    "singleton",
+    "small_vector",
+    "stop_watch",
+    "string",
+    "subprocess",
+    "synchronized",
+    "thread_local",
     "try",
     "unit",
-    "chrono",
-    "portability",
+    "utility",
+    "varint",
 ]
 
-[
-    alias(name = n, actual = ":folly", visibility = ["PUBLIC"])
-    for n in _FOLLY_SUBLIBS
-]
+[alias(name = n, actual = ":folly", visibility = ["PUBLIC"]) for n in _SUBLIBS]

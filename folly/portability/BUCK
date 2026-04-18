@@ -1,0 +1,12 @@
+# Auto-generated alias hub for pkg-config-backed folly.
+alias(name = "gflags", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "gtest", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "openssl", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "sockets", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "stdlib", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "sys_stat", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "sys_types", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "sys_uio", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "time", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "unistd", actual = "//folly:folly", visibility = ["PUBLIC"])
+alias(name = "windows", actual = "//folly:folly", visibility = ["PUBLIC"])
