@@ -1,0 +1,9 @@
+# Annotation .thrift files ship with fbthrift and are discovered by the
+# thrift1 invocation via `-I <fbthrift-include>` at codegen time.
+# Any BUCK file listing //thrift/annotation:<name> in deps gets an empty
+# placeholder target — no codegen work is needed here.
+_NAMES = ["cpp", "go", "hack", "java", "python", "rust", "thrift", "scope"]
+[alias(name = n, actual = "//thrift/annotation:thrift", visibility = ["PUBLIC"]) for n in _NAMES if n != "thrift"]
+
+# Base placeholder; deps on //thrift/annotation:<name> are analysis-only.
+cxx_library(name = "thrift", visibility = ["PUBLIC"])
