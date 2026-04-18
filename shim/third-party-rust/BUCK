@@ -35329,6 +35329,12 @@ cargo.rust_library(
     deps = [":cipher-0.4.4"],
 )
 
+alias(
+    name = "twox-hash",
+    actual = ":twox-hash-1.6.3",
+    visibility = ["PUBLIC"],
+)
+
 http_archive(
     name = "twox-hash-1.6.3.crate",
     sha256 = "97fee6b57c6a41524a810daee9286c02d7752c4253064d0b05472833a438f675",
@@ -35343,17 +35349,17 @@ cargo.rust_library(
     crate = "twox_hash",
     crate_root = "twox-hash-1.6.3.crate/src/lib.rs",
     edition = "2018",
+    features = [
+        "default",
+        "rand",
+        "std",
+    ],
     visibility = [],
     deps = [
         ":cfg-if-1.0.4",
+        ":rand-0.8.6",
         ":static_assertions-1.1.0",
     ],
-)
-
-alias(
-    name = "twox-hash",
-    actual = ":twox-hash-2.1.2",
-    visibility = ["PUBLIC"],
 )
 
 http_archive(
@@ -35370,18 +35376,8 @@ cargo.rust_library(
     crate = "twox_hash",
     crate_root = "twox-hash-2.1.2.crate/src/lib.rs",
     edition = "2021",
-    features = [
-        "alloc",
-        "default",
-        "random",
-        "std",
-        "xxhash32",
-        "xxhash3_128",
-        "xxhash3_64",
-        "xxhash64",
-    ],
+    features = ["xxhash32"],
     visibility = [],
-    deps = [":rand-0.9.4"],
 )
 
 alias(
