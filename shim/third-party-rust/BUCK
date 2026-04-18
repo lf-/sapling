@@ -2296,11 +2296,19 @@ cargo.rust_library(
     crate = "async_compression",
     crate_root = "async-compression-0.4.41.crate/src/lib.rs",
     edition = "2018",
+    features = [
+        "brotli",
+        "deflate",
+        "gzip",
+        "tokio",
+        "zstd",
+    ],
     visibility = [],
     deps = [
         ":compression-codecs-0.4.37",
         ":compression-core-0.4.31",
         ":pin-project-lite-0.2.17",
+        ":tokio-1.52.1",
     ],
 )
 
@@ -7255,8 +7263,27 @@ cargo.rust_library(
     crate = "compression_codecs",
     crate_root = "compression-codecs-0.4.37.crate/src/lib.rs",
     edition = "2018",
+    features = [
+        "brotli",
+        "deflate",
+        "flate2",
+        "gzip",
+        "libzstd",
+        "memchr",
+        "zstd",
+        "zstd-safe",
+    ],
+    named_deps = {
+        "libzstd": ":zstd-0.13.3",
+    },
     visibility = [],
-    deps = [":compression-core-0.4.31"],
+    deps = [
+        ":brotli-8.0.2",
+        ":compression-core-0.4.31",
+        ":flate2-1.1.9",
+        ":memchr-2.8.0",
+        ":zstd-safe-7.2.4",
+    ],
 )
 
 http_archive(
@@ -9058,6 +9085,185 @@ cargo.rust_library(
         ":cmov-0.5.3",
         ":subtle-2.6.1",
     ],
+)
+
+alias(
+    name = "curl",
+    actual = ":curl-0.4.49",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "curl-0.4.49.crate",
+    sha256 = "79fc3b6dd0b87ba36e565715bf9a2ced221311db47bd18011676f24a6066edbc",
+    strip_prefix = "curl-0.4.49",
+    urls = ["https://static.crates.io/crates/curl/0.4.49/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "curl-0.4.49",
+    srcs = [":curl-0.4.49.crate"],
+    crate = "curl",
+    crate_root = "curl-0.4.49.crate/src/lib.rs",
+    edition = "2018",
+    env = {
+        "CARGO_PKG_VERSION": "0.4.49",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "49",
+    },
+    features = [
+        "default",
+        "openssl-probe",
+        "openssl-sys",
+        "ssl",
+    ],
+    platform = {
+        "linux-arm64": dict(
+            deps = [
+                ":openssl-probe-0.1.6",
+                ":openssl-sys-0.9.113",
+            ],
+        ),
+        "linux-x86_64": dict(
+            deps = [
+                ":openssl-probe-0.1.6",
+                ":openssl-sys-0.9.113",
+            ],
+        ),
+        "macos-arm64": dict(
+            deps = [
+                ":openssl-probe-0.1.6",
+                ":openssl-sys-0.9.113",
+            ],
+        ),
+        "macos-x86_64": dict(
+            deps = [
+                ":openssl-probe-0.1.6",
+                ":openssl-sys-0.9.113",
+            ],
+        ),
+        "windows-msvc": dict(
+            deps = [
+                ":schannel-0.1.29",
+                ":windows-sys-0.59.0",
+            ],
+        ),
+    },
+    visibility = [],
+    deps = [
+        ":curl-sys-0.4.87+curl-8.19.0",
+        ":libc-0.2.185",
+        ":socket2-0.6.3",
+    ],
+)
+
+alias(
+    name = "curl-sys",
+    actual = ":curl-sys-0.4.87+curl-8.19.0",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "curl-sys-0.4.87+curl-8.19.0.crate",
+    sha256 = "61a460380f0ef783703dcbe909107f39c162adeac050d73c850055118b5b6327",
+    strip_prefix = "curl-sys-0.4.87+curl-8.19.0",
+    urls = ["https://static.crates.io/crates/curl-sys/0.4.87+curl-8.19.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "curl-sys-0.4.87+curl-8.19.0",
+    srcs = [":curl-sys-0.4.87+curl-8.19.0.crate"],
+    crate = "curl_sys",
+    crate_root = "curl-sys-0.4.87+curl-8.19.0.crate/lib.rs",
+    edition = "2018",
+    env = {
+        "CARGO_PKG_VERSION": "0.4.87+curl-8.19.0",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "87",
+        "OUT_DIR": "$(location :curl-sys-0.4.87+curl-8.19.0-build-script-run[out_dir])",
+    },
+    features = [
+        "default",
+        "openssl-sys",
+        "ssl",
+    ],
+    platform = {
+        "linux-arm64": dict(
+            deps = [":openssl-sys-0.9.113"],
+        ),
+        "linux-x86_64": dict(
+            deps = [":openssl-sys-0.9.113"],
+        ),
+        "macos-arm64": dict(
+            deps = [":openssl-sys-0.9.113"],
+        ),
+        "macos-x86_64": dict(
+            deps = [":openssl-sys-0.9.113"],
+        ),
+        "windows-gnu": dict(
+            deps = [":windows-sys-0.59.0"],
+        ),
+        "windows-msvc": dict(
+            deps = [":windows-sys-0.59.0"],
+        ),
+    },
+    rustc_flags = ["@$(location :curl-sys-0.4.87+curl-8.19.0-build-script-run[rustc_flags])"],
+    visibility = [],
+    deps = [
+        ":libc-0.2.185",
+        ":libz-sys-1.1.28",
+    ],
+)
+
+cargo.rust_binary(
+    name = "curl-sys-0.4.87+curl-8.19.0-build-script-build",
+    srcs = [":curl-sys-0.4.87+curl-8.19.0.crate"],
+    crate = "build_script_build",
+    crate_root = "curl-sys-0.4.87+curl-8.19.0.crate/build.rs",
+    edition = "2018",
+    env = {
+        "CARGO_PKG_VERSION": "0.4.87+curl-8.19.0",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "87",
+    },
+    features = [
+        "default",
+        "openssl-sys",
+        "ssl",
+    ],
+    platform = {
+        "windows-msvc": dict(
+            deps = [":vcpkg-0.2.15"],
+        ),
+    },
+    visibility = [],
+    deps = [
+        ":cc-1.2.60",
+        ":pkg-config-0.3.33",
+    ],
+)
+
+buildscript_run(
+    name = "curl-sys-0.4.87+curl-8.19.0-build-script-run",
+    package_name = "curl-sys",
+    buildscript_rule = ":curl-sys-0.4.87+curl-8.19.0-build-script-build",
+    env = {
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "87",
+        "OPT_LEVEL": "3",
+    },
+    features = [
+        "default",
+        "openssl-sys",
+        "ssl",
+    ],
+    version = "0.4.87+curl-8.19.0",
 )
 
 alias(
@@ -13013,6 +13219,24 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "foreign-types-0.3.2.crate",
+    sha256 = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1",
+    strip_prefix = "foreign-types-0.3.2",
+    urls = ["https://static.crates.io/crates/foreign-types/0.3.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "foreign-types-0.3.2",
+    srcs = [":foreign-types-0.3.2.crate"],
+    crate = "foreign_types",
+    crate_root = "foreign-types-0.3.2.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [":foreign-types-shared-0.1.1"],
+)
+
 alias(
     name = "foreign-types",
     actual = ":foreign-types-0.5.0",
@@ -13066,6 +13290,23 @@ cargo.rust_library(
         ":quote-1.0.45",
         ":syn-2.0.117",
     ],
+)
+
+http_archive(
+    name = "foreign-types-shared-0.1.1.crate",
+    sha256 = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b",
+    strip_prefix = "foreign-types-shared-0.1.1",
+    urls = ["https://static.crates.io/crates/foreign-types-shared/0.1.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "foreign-types-shared-0.1.1",
+    srcs = [":foreign-types-shared-0.1.1.crate"],
+    crate = "foreign_types_shared",
+    crate_root = "foreign-types-shared-0.1.1.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
 )
 
 alias(
@@ -22496,6 +22737,79 @@ cargo.rust_library(
 )
 
 alias(
+    name = "openssl",
+    actual = ":openssl-0.10.77",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "openssl-0.10.77.crate",
+    sha256 = "bfe4646e360ec77dff7dde40ed3d6c5fee52d156ef4a62f53973d38294dad87f",
+    strip_prefix = "openssl-0.10.77",
+    urls = ["https://static.crates.io/crates/openssl/0.10.77/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "openssl-0.10.77",
+    srcs = [":openssl-0.10.77.crate"],
+    crate = "openssl",
+    crate_root = "openssl-0.10.77.crate/src/lib.rs",
+    edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "0.10.77",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "10",
+        "CARGO_PKG_VERSION_PATCH": "77",
+        "OUT_DIR": "$(location :openssl-0.10.77-build-script-run[out_dir])",
+    },
+    features = ["default"],
+    named_deps = {
+        "ffi": ":openssl-sys-0.9.113",
+    },
+    rustc_flags = ["@$(location :openssl-0.10.77-build-script-run[rustc_flags])"],
+    visibility = [],
+    deps = [
+        ":bitflags-2.11.1",
+        ":cfg-if-1.0.4",
+        ":foreign-types-0.3.2",
+        ":libc-0.2.185",
+        ":once_cell-1.21.4",
+        ":openssl-macros-0.1.1",
+    ],
+)
+
+cargo.rust_binary(
+    name = "openssl-0.10.77-build-script-build",
+    srcs = [":openssl-0.10.77.crate"],
+    crate = "build_script_build",
+    crate_root = "openssl-0.10.77.crate/build.rs",
+    edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "0.10.77",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "10",
+        "CARGO_PKG_VERSION_PATCH": "77",
+    },
+    features = ["default"],
+    visibility = [],
+)
+
+buildscript_run(
+    name = "openssl-0.10.77-build-script-run",
+    package_name = "openssl",
+    buildscript_rule = ":openssl-0.10.77-build-script-build",
+    env = {
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "10",
+        "CARGO_PKG_VERSION_PATCH": "77",
+        "DEP_OPENSSL_VERSION_NUMBER": "30601000",
+    },
+    features = ["default"],
+    version = "0.10.77",
+)
+
+alias(
     name = "openssl-macros",
     actual = ":openssl-macros-0.1.1",
     visibility = ["PUBLIC"],
@@ -22583,6 +22897,71 @@ cargo.rust_library(
     features = ["default"],
     visibility = [],
     deps = [":cc-1.2.60"],
+)
+
+alias(
+    name = "openssl-sys",
+    actual = ":openssl-sys-0.9.113",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "openssl-sys-0.9.113.crate",
+    sha256 = "ad2f2c0eba47118757e4c6d2bff2838f3e0523380021356e7875e858372ce644",
+    strip_prefix = "openssl-sys-0.9.113",
+    urls = ["https://static.crates.io/crates/openssl-sys/0.9.113/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "openssl-sys-0.9.113",
+    srcs = [":openssl-sys-0.9.113.crate"],
+    crate = "openssl_sys",
+    crate_root = "openssl-sys-0.9.113.crate/src/lib.rs",
+    edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "0.9.113",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "9",
+        "CARGO_PKG_VERSION_PATCH": "113",
+        "OUT_DIR": "$(location :openssl-sys-0.9.113-build-script-main-run[out_dir])",
+    },
+    rustc_flags = ["@$(location :openssl-sys-0.9.113-build-script-main-run[rustc_flags])"],
+    visibility = [],
+    deps = [":libc-0.2.185"],
+)
+
+cargo.rust_binary(
+    name = "openssl-sys-0.9.113-build-script-main",
+    srcs = [":openssl-sys-0.9.113.crate"],
+    crate = "build_script_main",
+    crate_root = "openssl-sys-0.9.113.crate/build/main.rs",
+    edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "0.9.113",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "9",
+        "CARGO_PKG_VERSION_PATCH": "113",
+    },
+    visibility = [],
+    deps = [
+        ":cc-1.2.60",
+        ":pkg-config-0.3.33",
+        ":vcpkg-0.2.15",
+    ],
+)
+
+buildscript_run(
+    name = "openssl-sys-0.9.113-build-script-main-run",
+    package_name = "openssl-sys",
+    buildscript_rule = ":openssl-sys-0.9.113-build-script-main",
+    env = {
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "9",
+        "CARGO_PKG_VERSION_PATCH": "113",
+        "OPT_LEVEL": "3",
+    },
+    version = "0.9.113",
 )
 
 alias(
@@ -38986,6 +39365,8 @@ cargo.rust_library(
             features = [
                 "Win32",
                 "Win32_Foundation",
+                "Win32_Networking",
+                "Win32_Networking_WinSock",
                 "Win32_Security",
                 "Win32_Storage",
                 "Win32_Storage_FileSystem",
@@ -39001,11 +39382,15 @@ cargo.rust_library(
             features = [
                 "Win32",
                 "Win32_Foundation",
+                "Win32_Networking",
+                "Win32_Networking_WinSock",
                 "Win32_Security",
+                "Win32_Security_Cryptography",
                 "Win32_Storage",
                 "Win32_Storage_FileSystem",
                 "Win32_System",
                 "Win32_System_Console",
+                "Win32_System_LibraryLoader",
                 "Win32_System_SystemServices",
                 "Win32_UI",
                 "Win32_UI_Input",
@@ -40456,6 +40841,43 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "zstd-0.13.3.crate",
+    sha256 = "e91ee311a569c327171651566e07972200e76fcfe2242a4fa446149a3881c08a",
+    strip_prefix = "zstd-0.13.3",
+    urls = ["https://static.crates.io/crates/zstd/0.13.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "zstd-0.13.3",
+    srcs = [":zstd-0.13.3.crate"],
+    crate = "zstd",
+    crate_root = "zstd-0.13.3.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
+    deps = [":zstd-safe-7.2.4"],
+)
+
+http_archive(
+    name = "zstd-safe-7.2.4.crate",
+    sha256 = "8f49c4d5f0abb602a93fb8736af2a4f4dd9512e36f7f570d66e65ff867ed3b9d",
+    strip_prefix = "zstd-safe-7.2.4",
+    urls = ["https://static.crates.io/crates/zstd-safe/7.2.4/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "zstd-safe-7.2.4",
+    srcs = [":zstd-safe-7.2.4.crate"],
+    crate = "zstd_safe",
+    crate_root = "zstd-safe-7.2.4.crate/src/lib.rs",
+    edition = "2018",
+    features = ["std"],
+    visibility = [],
+    deps = [":zstd-sys-2.0.16+zstd.1.5.7"],
+)
+
 alias(
     name = "zstd-sys",
     actual = ":zstd-sys-2.0.16+zstd.1.5.7",
@@ -40565,7 +40987,10 @@ cargo.rust_library(
     crate = "zstd_sys",
     crate_root = "zstd-sys-2.0.16+zstd.1.5.7.crate/src/lib.rs",
     edition = "2018",
-    features = ["experimental"],
+    features = [
+        "experimental",
+        "std",
+    ],
     platform = {
         "linux-arm64": dict(
             deps = [":zstd-sys-2.0.16+zstd.1.5.7-zstd"],

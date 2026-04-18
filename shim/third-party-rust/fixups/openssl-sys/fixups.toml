@@ -1,7 +1,6 @@
-# MIT / Apache-2.0 https://github.com/crates-pro/crates-pro-infra/tree/main/third-party/fixups
-cargo_env = true
+# openssl-sys: build-script does probe; in nix-shell pkg-config locates
+# openssl.pc, so the buildscript will pick up system openssl.
+cargo_env = ["CARGO_PKG_VERSION", "CARGO_PKG_VERSION_MAJOR", "CARGO_PKG_VERSION_MINOR", "CARGO_PKG_VERSION_PATCH"]
 
-[buildscript.run.env]
-OPENSSL_LIB_DIR = "/usr/local/lib64"
-OPENSSL_INCLUDE_DIR = "/usr/include"
-OPT_LEVEL = "3"
+[buildscript.run]
+env = { OPT_LEVEL = "3" }

@@ -1,6 +1,8 @@
-# MIT / Apache-2.0 https://github.com/crates-pro/crates-pro-infra/tree/main/third-party/fixups
+cargo_env = ["CARGO_PKG_VERSION", "CARGO_PKG_VERSION_MAJOR", "CARGO_PKG_VERSION_MINOR", "CARGO_PKG_VERSION_PATCH"]
 
 [buildscript.run.env]
-# See https://github.com/sfackler/rust-openssl/blob/538a5cb737e8d83085553cac01643820dc7ff205/openssl/build.rs#L127
-# OpenSSL version number 0x1_01_01_07_0 corresponds to OpenSSL 1.1.1g, which is installed in the remote execution worker
-DEP_OPENSSL_VERSION_NUMBER = "10101070"
+# OpenSSL 3.6.1 from nix → 0x30601000 → 813629440 decimal. openssl-rs
+# build.rs reads DEP_OPENSSL_VERSION_NUMBER and sets #cfg gates like
+# ossl300 etc., which the main crate's ffi uses to decide what symbols
+# to import. Must match the actual openssl at link time.
+DEP_OPENSSL_VERSION_NUMBER = "30601000"

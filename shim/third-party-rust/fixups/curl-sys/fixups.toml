@@ -1,0 +1,4 @@
+cargo_env = ["CARGO_PKG_VERSION", "CARGO_PKG_VERSION_MAJOR", "CARGO_PKG_VERSION_MINOR", "CARGO_PKG_VERSION_PATCH"]
+
+[buildscript.run]
+env = { OPT_LEVEL = "3" }
