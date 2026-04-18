@@ -1,0 +1,4 @@
+# MIT / Apache-2.0 https://github.com/crates-pro/crates-pro-infra/tree/main/third-party/fixups
+
+[buildscript.run.env]
+OPT_LEVEL = "3"
