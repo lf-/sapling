@@ -4242,6 +4242,28 @@ buildscript_run(
     version = "0.71.1",
 )
 
+http_archive(
+    name = "bit-set-0.5.3.crate",
+    sha256 = "0700ddab506f33b20a03b13996eccd309a48e5ff77d0d95926aa0210fb4e95f1",
+    strip_prefix = "bit-set-0.5.3",
+    urls = ["https://static.crates.io/crates/bit-set/0.5.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "bit-set-0.5.3",
+    srcs = [":bit-set-0.5.3.crate"],
+    crate = "bit_set",
+    crate_root = "bit-set-0.5.3.crate/src/lib.rs",
+    edition = "2015",
+    features = [
+        "default",
+        "std",
+    ],
+    visibility = [],
+    deps = [":bit-vec-0.6.3"],
+)
+
 alias(
     name = "bit-set",
     actual = ":bit-set-0.8.0",
@@ -4268,6 +4290,24 @@ cargo.rust_library(
     ],
     visibility = [],
     deps = [":bit-vec-0.8.0"],
+)
+
+http_archive(
+    name = "bit-vec-0.6.3.crate",
+    sha256 = "349f9b6a179ed607305526ca489b34ad0a41aed5f7980fa90eb03160b69598fb",
+    strip_prefix = "bit-vec-0.6.3",
+    urls = ["https://static.crates.io/crates/bit-vec/0.6.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "bit-vec-0.6.3",
+    srcs = [":bit-vec-0.6.3.crate"],
+    crate = "bit_vec",
+    crate_root = "bit-vec-0.6.3.crate/src/lib.rs",
+    edition = "2015",
+    features = ["std"],
+    visibility = [],
 )
 
 alias(
@@ -8562,6 +8602,33 @@ cargo.rust_library(
     ],
 )
 
+http_archive(
+    name = "csscolorparser-0.6.2.crate",
+    sha256 = "eb2a7d3066da2de787b7f032c736763eb7ae5d355f81a68bab2675a96008b0bf",
+    strip_prefix = "csscolorparser-0.6.2",
+    urls = ["https://static.crates.io/crates/csscolorparser/0.6.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "csscolorparser-0.6.2",
+    srcs = [":csscolorparser-0.6.2.crate"],
+    crate = "csscolorparser",
+    crate_root = "csscolorparser-0.6.2.crate/src/lib.rs",
+    edition = "2018",
+    features = [
+        "default",
+        "lab",
+        "named-colors",
+        "phf",
+    ],
+    visibility = [],
+    deps = [
+        ":lab-0.11.0",
+        ":phf-0.11.3",
+    ],
+)
+
 alias(
     name = "csv",
     actual = ":csv-1.4.0",
@@ -9368,6 +9435,23 @@ cargo.rust_library(
         ":serde-1.0.228",
         ":uuid-1.23.1",
     ],
+)
+
+http_archive(
+    name = "deltae-0.3.2.crate",
+    sha256 = "5729f5117e208430e437df2f4843f5e5952997175992d1414f94c57d61e270b4",
+    strip_prefix = "deltae-0.3.2",
+    urls = ["https://static.crates.io/crates/deltae/0.3.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "deltae-0.3.2",
+    srcs = [":deltae-0.3.2.crate"],
+    crate = "deltae",
+    crate_root = "deltae-0.3.2.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
 )
 
 alias(
@@ -11653,6 +11737,28 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "euclid-0.22.14.crate",
+    sha256 = "f1a05365e3b1c6d1650318537c7460c6923f1abdd272ad6842baa2b509957a06",
+    strip_prefix = "euclid-0.22.14",
+    urls = ["https://static.crates.io/crates/euclid/0.22.14/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "euclid-0.22.14",
+    srcs = [":euclid-0.22.14.crate"],
+    crate = "euclid",
+    crate_root = "euclid-0.22.14.crate/src/lib.rs",
+    edition = "2021",
+    features = [
+        "default",
+        "std",
+    ],
+    visibility = [],
+    deps = [":num-traits-0.2.19"],
+)
+
 alias(
     name = "event-listener",
     actual = ":event-listener-5.4.1",
@@ -11886,6 +11992,32 @@ cargo.rust_library(
     crate_root = "fallible-streaming-iterator-0.1.9.crate/src/lib.rs",
     edition = "2015",
     visibility = [],
+)
+
+http_archive(
+    name = "fancy-regex-0.11.0.crate",
+    sha256 = "b95f7c0680e4142284cf8b22c14a476e87d61b004a3a0861872b32ef7ead40a2",
+    strip_prefix = "fancy-regex-0.11.0",
+    urls = ["https://static.crates.io/crates/fancy-regex/0.11.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "fancy-regex-0.11.0",
+    srcs = [":fancy-regex-0.11.0.crate"],
+    crate = "fancy_regex",
+    crate_root = "fancy-regex-0.11.0.crate/src/lib.rs",
+    edition = "2018",
+    features = [
+        "default",
+        "perf",
+        "unicode",
+    ],
+    visibility = [],
+    deps = [
+        ":bit-set-0.5.3",
+        ":regex-1.12.3",
+    ],
 )
 
 alias(
@@ -12168,6 +12300,35 @@ cargo.rust_library(
     ],
 )
 
+http_archive(
+    name = "filedescriptor-0.8.3.crate",
+    sha256 = "e40758ed24c9b2eeb76c35fb0aebc66c626084edd827e07e1552279814c6682d",
+    strip_prefix = "filedescriptor-0.8.3",
+    urls = ["https://static.crates.io/crates/filedescriptor/0.8.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "filedescriptor-0.8.3",
+    srcs = [":filedescriptor-0.8.3.crate"],
+    crate = "filedescriptor",
+    crate_root = "filedescriptor-0.8.3.crate/src/lib.rs",
+    edition = "2018",
+    platform = {
+        "windows-gnu": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+        "windows-msvc": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+    },
+    visibility = [],
+    deps = [
+        ":libc-0.2.185",
+        ":thiserror-1.0.69",
+    ],
+)
+
 alias(
     name = "filetime",
     actual = ":filetime-0.2.27",
@@ -12223,6 +12384,28 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "finl_unicode-1.4.0.crate",
+    sha256 = "9844ddc3a6e533d62bba727eb6c28b5d360921d5175e9ff0f1e621a5c590a4d5",
+    strip_prefix = "finl_unicode-1.4.0",
+    urls = ["https://static.crates.io/crates/finl_unicode/1.4.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "finl_unicode-1.4.0",
+    srcs = [":finl_unicode-1.4.0.crate"],
+    crate = "finl_unicode",
+    crate_root = "finl_unicode-1.4.0.crate/src/lib.rs",
+    edition = "2021",
+    features = [
+        "categories",
+        "default",
+        "grapheme_clusters",
+    ],
+    visibility = [],
+)
+
 alias(
     name = "fixed-hash",
     actual = ":fixed-hash-0.8.0",
@@ -12257,6 +12440,27 @@ cargo.rust_library(
         ":rustc-hex-2.1.0",
         ":static_assertions-1.1.0",
     ],
+)
+
+http_archive(
+    name = "fixedbitset-0.4.2.crate",
+    sha256 = "0ce7134b9999ecaf8bcd65542e436736ef32ddca1b3e06094cb6ec5755203b80",
+    strip_prefix = "fixedbitset-0.4.2",
+    urls = ["https://static.crates.io/crates/fixedbitset/0.4.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "fixedbitset-0.4.2",
+    srcs = [":fixedbitset-0.4.2.crate"],
+    crate = "fixedbitset",
+    crate_root = "fixedbitset-0.4.2.crate/src/lib.rs",
+    edition = "2015",
+    features = [
+        "default",
+        "std",
+    ],
+    visibility = [],
 )
 
 alias(
@@ -17596,6 +17800,23 @@ cargo.rust_library(
     deps = [":log-0.4.29"],
 )
 
+http_archive(
+    name = "lab-0.11.0.crate",
+    sha256 = "bf36173d4167ed999940f804952e6b08197cae5ad5d572eb4db150ce8ad5d58f",
+    strip_prefix = "lab-0.11.0",
+    urls = ["https://static.crates.io/crates/lab/0.11.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "lab-0.11.0",
+    srcs = [":lab-0.11.0.crate"],
+    crate = "lab",
+    crate_root = "lab-0.11.0.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+)
+
 alias(
     name = "lalrpop",
     actual = ":lalrpop-0.22.2",
@@ -19021,6 +19242,43 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "mac_address-1.1.8.crate",
+    sha256 = "c0aeb26bf5e836cc1c341c8106051b573f1766dfa05aa87f0b98be5e51b02303",
+    strip_prefix = "mac_address-1.1.8",
+    urls = ["https://static.crates.io/crates/mac_address/1.1.8/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "mac_address-1.1.8",
+    srcs = [":mac_address-1.1.8.crate"],
+    crate = "mac_address",
+    crate_root = "mac_address-1.1.8.crate/src/lib.rs",
+    edition = "2018",
+    platform = {
+        "linux-arm64": dict(
+            deps = [":nix-0.29.0"],
+        ),
+        "linux-x86_64": dict(
+            deps = [":nix-0.29.0"],
+        ),
+        "macos-arm64": dict(
+            deps = [":nix-0.29.0"],
+        ),
+        "macos-x86_64": dict(
+            deps = [":nix-0.29.0"],
+        ),
+        "windows-gnu": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+        "windows-msvc": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+    },
+    visibility = [],
+)
+
 alias(
     name = "mach",
     actual = ":mach-0.3.2",
@@ -19425,6 +19683,23 @@ cargo.rust_library(
             deps = [":libc-0.2.185"],
         ),
     },
+    visibility = [],
+)
+
+http_archive(
+    name = "memmem-0.1.1.crate",
+    sha256 = "a64a92489e2744ce060c349162be1c5f33c6969234104dbd99ddb5feb08b8c15",
+    strip_prefix = "memmem-0.1.1",
+    urls = ["https://static.crates.io/crates/memmem/0.1.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "memmem-0.1.1",
+    srcs = [":memmem-0.1.1.crate"],
+    crate = "memmem",
+    crate_root = "memmem-0.1.1.crate/src/lib.rs",
+    edition = "2015",
     visibility = [],
 )
 
@@ -20157,6 +20432,74 @@ cargo.rust_library(
     edition = "2018",
     visibility = [],
     deps = [":smallvec-1.15.1"],
+)
+
+http_archive(
+    name = "nix-0.29.0.crate",
+    sha256 = "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46",
+    strip_prefix = "nix-0.29.0",
+    urls = ["https://static.crates.io/crates/nix/0.29.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "nix-0.29.0",
+    srcs = [":nix-0.29.0.crate"],
+    crate = "nix",
+    crate_root = "nix-0.29.0.crate/src/lib.rs",
+    edition = "2021",
+    env = {
+        "OUT_DIR": "$(location :nix-0.29.0-build-script-run[out_dir])",
+    },
+    features = [
+        "default",
+        "fs",
+        "memoffset",
+        "mman",
+        "net",
+        "socket",
+    ],
+    rustc_flags = ["@$(location :nix-0.29.0-build-script-run[rustc_flags])"],
+    visibility = [],
+    deps = [
+        ":bitflags-2.11.1",
+        ":cfg-if-1.0.4",
+        ":libc-0.2.185",
+        ":memoffset-0.9.1",
+    ],
+)
+
+cargo.rust_binary(
+    name = "nix-0.29.0-build-script-build",
+    srcs = [":nix-0.29.0.crate"],
+    crate = "build_script_build",
+    crate_root = "nix-0.29.0.crate/build.rs",
+    edition = "2021",
+    features = [
+        "default",
+        "fs",
+        "memoffset",
+        "mman",
+        "net",
+        "socket",
+    ],
+    visibility = [],
+    deps = [":cfg_aliases-0.2.1"],
+)
+
+buildscript_run(
+    name = "nix-0.29.0-build-script-run",
+    package_name = "nix",
+    buildscript_rule = ":nix-0.29.0-build-script-build",
+    features = [
+        "default",
+        "fs",
+        "memoffset",
+        "mman",
+        "net",
+        "socket",
+    ],
+    version = "0.29.0",
 )
 
 alias(
@@ -22236,6 +22579,28 @@ cargo.rust_library(
     deps = [":num-traits-0.2.19"],
 )
 
+http_archive(
+    name = "ordered-float-4.6.0.crate",
+    sha256 = "7bb71e1b3fa6ca1c61f383464aaf2bb0e2f8e772a1f01d486832464de363b951",
+    strip_prefix = "ordered-float-4.6.0",
+    urls = ["https://static.crates.io/crates/ordered-float/4.6.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "ordered-float-4.6.0",
+    srcs = [":ordered-float-4.6.0.crate"],
+    crate = "ordered_float",
+    crate_root = "ordered-float-4.6.0.crate/src/lib.rs",
+    edition = "2021",
+    features = [
+        "default",
+        "std",
+    ],
+    visibility = [],
+    deps = [":num-traits-0.2.19"],
+)
+
 alias(
     name = "ordered-float",
     actual = ":ordered-float-5.3.0",
@@ -23419,10 +23784,15 @@ cargo.rust_library(
     edition = "2021",
     features = [
         "default",
+        "macros",
+        "phf_macros",
         "std",
     ],
     visibility = [],
-    deps = [":phf_shared-0.11.3"],
+    deps = [
+        ":phf_macros-0.11.3",
+        ":phf_shared-0.11.3",
+    ],
 )
 
 http_archive(
@@ -33063,6 +33433,24 @@ buildscript_run(
     version = "0.9.0",
 )
 
+http_archive(
+    name = "termios-0.3.3.crate",
+    sha256 = "411c5bf740737c7918b8b1fe232dca4dc9f8e754b8ad5e20966814001ed0ac6b",
+    strip_prefix = "termios-0.3.3",
+    urls = ["https://static.crates.io/crates/termios/0.3.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "termios-0.3.3",
+    srcs = [":termios-0.3.3.crate"],
+    crate = "termios",
+    crate_root = "termios-0.3.3.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [":libc-0.2.185"],
+)
+
 alias(
     name = "termtree",
     actual = ":termtree-0.5.1",
@@ -33084,6 +33472,110 @@ cargo.rust_library(
     crate_root = "termtree-0.5.1.crate/src/lib.rs",
     edition = "2021",
     visibility = [],
+)
+
+alias(
+    name = "termwiz",
+    actual = ":termwiz-0.23.3",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "termwiz-0.23.3.crate",
+    sha256 = "4676b37242ccbd1aabf56edb093a4827dc49086c0ffd764a5705899e0f35f8f7",
+    strip_prefix = "termwiz-0.23.3",
+    urls = ["https://static.crates.io/crates/termwiz/0.23.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "termwiz-0.23.3",
+    srcs = [":termwiz-0.23.3.crate"],
+    crate = "termwiz",
+    crate_root = "termwiz-0.23.3.crate/src/lib.rs",
+    edition = "2018",
+    env = {
+        "CARGO_CRATE_NAME": "termwiz",
+        "CARGO_MANIFEST_DIR": "termwiz-0.23.3.crate",
+        "CARGO_PKG_AUTHORS": "Wez Furlong",
+        "CARGO_PKG_DESCRIPTION": "Terminal Wizardry for Unix and Windows",
+        "CARGO_PKG_NAME": "termwiz",
+        "CARGO_PKG_REPOSITORY": "https://github.com/wezterm/wezterm",
+        "CARGO_PKG_VERSION": "0.23.3",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "23",
+        "CARGO_PKG_VERSION_PATCH": "3",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    platform = {
+        "linux-arm64": dict(
+            deps = [
+                ":nix-0.29.0",
+                ":signal-hook-0.3.18",
+                ":termios-0.3.3",
+            ],
+        ),
+        "linux-x86_64": dict(
+            deps = [
+                ":nix-0.29.0",
+                ":signal-hook-0.3.18",
+                ":termios-0.3.3",
+            ],
+        ),
+        "macos-arm64": dict(
+            deps = [
+                ":nix-0.29.0",
+                ":signal-hook-0.3.18",
+                ":termios-0.3.3",
+            ],
+        ),
+        "macos-x86_64": dict(
+            deps = [
+                ":nix-0.29.0",
+                ":signal-hook-0.3.18",
+                ":termios-0.3.3",
+            ],
+        ),
+        "windows-gnu": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+        "windows-msvc": dict(
+            deps = [":winapi-0.3.9"],
+        ),
+    },
+    visibility = [],
+    deps = [
+        ":anyhow-1.0.102",
+        ":base64-0.22.1",
+        ":bitflags-2.11.1",
+        ":fancy-regex-0.11.0",
+        ":filedescriptor-0.8.3",
+        ":finl_unicode-1.4.0",
+        ":fixedbitset-0.4.2",
+        ":hex-0.4.3",
+        ":lazy_static-1.5.0",
+        ":libc-0.2.185",
+        ":log-0.4.29",
+        ":memmem-0.1.1",
+        ":num-derive-0.4.2",
+        ":num-traits-0.2.19",
+        ":ordered-float-4.6.0",
+        ":pest-2.8.6",
+        ":pest_derive-2.8.6",
+        ":phf-0.11.3",
+        ":sha2-0.10.9",
+        ":siphasher-1.0.2",
+        ":terminfo-0.9.0",
+        ":thiserror-1.0.69",
+        ":ucd-trie-0.1.7",
+        ":unicode-segmentation-1.13.2",
+        ":vtparse-0.6.2",
+        ":wezterm-bidi-0.2.3",
+        ":wezterm-blob-leases-0.1.1",
+        ":wezterm-color-types-0.3.0",
+        ":wezterm-dynamic-0.2.1",
+        ":wezterm-input-types-0.1.0",
+    ],
 )
 
 alias(
@@ -36312,12 +36804,19 @@ cargo.rust_library(
     crate_root = "uuid-1.23.1.crate/src/lib.rs",
     edition = "2021",
     features = [
+        "atomic",
         "default",
+        "rng",
         "serde",
         "std",
+        "v1",
     ],
     visibility = [],
-    deps = [":serde_core-1.0.228"],
+    deps = [
+        ":atomic-0.6.1",
+        ":getrandom-0.4.2",
+        ":serde_core-1.0.228",
+    ],
 )
 
 alias(
@@ -36623,6 +37122,24 @@ cargo.rust_library(
         ":arrayvec-0.7.6",
         ":memchr-2.8.0",
     ],
+)
+
+http_archive(
+    name = "vtparse-0.6.2.crate",
+    sha256 = "6d9b2acfb050df409c972a37d3b8e08cdea3bddb0c09db9d53137e504cfabed0",
+    strip_prefix = "vtparse-0.6.2",
+    urls = ["https://static.crates.io/crates/vtparse/0.6.2/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "vtparse-0.6.2",
+    srcs = [":vtparse-0.6.2.crate"],
+    crate = "vtparse",
+    crate_root = "vtparse-0.6.2.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
+    deps = [":utf8parse-0.2.2"],
 )
 
 alias(
@@ -37305,6 +37822,150 @@ cargo.rust_library(
     visibility = [],
 )
 
+http_archive(
+    name = "wezterm-bidi-0.2.3.crate",
+    sha256 = "0c0a6e355560527dd2d1cf7890652f4f09bb3433b6aadade4c9b5ed76de5f3ec",
+    strip_prefix = "wezterm-bidi-0.2.3",
+    urls = ["https://static.crates.io/crates/wezterm-bidi/0.2.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-bidi-0.2.3",
+    srcs = [":wezterm-bidi-0.2.3.crate"],
+    crate = "wezterm_bidi",
+    crate_root = "wezterm-bidi-0.2.3.crate/src/lib.rs",
+    edition = "2021",
+    visibility = [],
+    deps = [
+        ":log-0.4.29",
+        ":wezterm-dynamic-0.2.1",
+    ],
+)
+
+http_archive(
+    name = "wezterm-blob-leases-0.1.1.crate",
+    sha256 = "692daff6d93d94e29e4114544ef6d5c942a7ed998b37abdc19b17136ea428eb7",
+    strip_prefix = "wezterm-blob-leases-0.1.1",
+    urls = ["https://static.crates.io/crates/wezterm-blob-leases/0.1.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-blob-leases-0.1.1",
+    srcs = [":wezterm-blob-leases-0.1.1.crate"],
+    crate = "wezterm_blob_leases",
+    crate_root = "wezterm-blob-leases-0.1.1.crate/src/lib.rs",
+    edition = "2021",
+    features = ["default"],
+    visibility = [],
+    deps = [
+        ":getrandom-0.3.4",
+        ":mac_address-1.1.8",
+        ":sha2-0.10.9",
+        ":thiserror-1.0.69",
+        ":uuid-1.23.1",
+    ],
+)
+
+http_archive(
+    name = "wezterm-color-types-0.3.0.crate",
+    sha256 = "7de81ef35c9010270d63772bebef2f2d6d1f2d20a983d27505ac850b8c4b4296",
+    strip_prefix = "wezterm-color-types-0.3.0",
+    urls = ["https://static.crates.io/crates/wezterm-color-types/0.3.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-color-types-0.3.0",
+    srcs = [":wezterm-color-types-0.3.0.crate"],
+    crate = "wezterm_color_types",
+    crate_root = "wezterm-color-types-0.3.0.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
+    deps = [
+        ":csscolorparser-0.6.2",
+        ":deltae-0.3.2",
+        ":lazy_static-1.5.0",
+        ":wezterm-dynamic-0.2.1",
+    ],
+)
+
+http_archive(
+    name = "wezterm-dynamic-0.2.1.crate",
+    sha256 = "5f2ab60e120fd6eaa68d9567f3226e876684639d22a4219b313ff69ec0ccd5ac",
+    strip_prefix = "wezterm-dynamic-0.2.1",
+    urls = ["https://static.crates.io/crates/wezterm-dynamic/0.2.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-dynamic-0.2.1",
+    srcs = [":wezterm-dynamic-0.2.1.crate"],
+    crate = "wezterm_dynamic",
+    crate_root = "wezterm-dynamic-0.2.1.crate/src/lib.rs",
+    edition = "2021",
+    visibility = [],
+    deps = [
+        ":log-0.4.29",
+        ":ordered-float-4.6.0",
+        ":strsim-0.11.1",
+        ":thiserror-1.0.69",
+        ":wezterm-dynamic-derive-0.1.1",
+    ],
+)
+
+http_archive(
+    name = "wezterm-dynamic-derive-0.1.1.crate",
+    sha256 = "46c0cf2d539c645b448eaffec9ec494b8b19bd5077d9e58cb1ae7efece8d575b",
+    strip_prefix = "wezterm-dynamic-derive-0.1.1",
+    urls = ["https://static.crates.io/crates/wezterm-dynamic-derive/0.1.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-dynamic-derive-0.1.1",
+    srcs = [":wezterm-dynamic-derive-0.1.1.crate"],
+    crate = "wezterm_dynamic_derive",
+    crate_root = "wezterm-dynamic-derive-0.1.1.crate/src/lib.rs",
+    edition = "2021",
+    proc_macro = True,
+    visibility = [],
+    deps = [
+        ":proc-macro2-1.0.106",
+        ":quote-1.0.45",
+        ":syn-1.0.109",
+    ],
+)
+
+http_archive(
+    name = "wezterm-input-types-0.1.0.crate",
+    sha256 = "7012add459f951456ec9d6c7e6fc340b1ce15d6fc9629f8c42853412c029e57e",
+    strip_prefix = "wezterm-input-types-0.1.0",
+    urls = ["https://static.crates.io/crates/wezterm-input-types/0.1.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "wezterm-input-types-0.1.0",
+    srcs = [":wezterm-input-types-0.1.0.crate"],
+    crate = "wezterm_input_types",
+    crate_root = "wezterm-input-types-0.1.0.crate/src/lib.rs",
+    edition = "2021",
+    features = [
+        "default",
+        "serde",
+    ],
+    visibility = [],
+    deps = [
+        ":bitflags-1.3.2",
+        ":euclid-0.22.14",
+        ":lazy_static-1.5.0",
+        ":serde-1.0.228",
+        ":wezterm-dynamic-0.2.1",
+    ],
+)
+
 alias(
     name = "which",
     actual = ":which-7.0.3",
@@ -37451,11 +38112,26 @@ cargo.rust_library(
     crate_root = "winapi-0.3.9.crate/src/lib.rs",
     edition = "2015",
     features = [
+        "consoleapi",
+        "fileapi",
+        "handleapi",
+        "impl-default",
+        "iphlpapi",
         "knownfolders",
+        "memoryapi",
+        "namedpipeapi",
         "objbase",
+        "processenv",
+        "processthreadsapi",
         "shlobj",
+        "synchapi",
         "winbase",
         "winerror",
+        "winnls",
+        "winnt",
+        "winsock2",
+        "winuser",
+        "ws2def",
     ],
     platform = {
         "windows-gnu": dict(
