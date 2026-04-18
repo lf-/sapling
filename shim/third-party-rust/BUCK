@@ -2679,6 +2679,12 @@ cargo.rust_library(
     crate = "async_trait",
     crate_root = "async-trait-0.1.89.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "0.1.89",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "1",
+        "CARGO_PKG_VERSION_PATCH": "89",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
@@ -9566,6 +9572,12 @@ cargo.rust_library(
     crate = "derive_arbitrary",
     crate_root = "derive_arbitrary-1.4.2.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.4.2",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "4",
+        "CARGO_PKG_VERSION_PATCH": "2",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
@@ -23456,6 +23468,12 @@ cargo.rust_library(
     crate = "pin_project",
     crate_root = "pin-project-1.1.11.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.1.11",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "1",
+        "CARGO_PKG_VERSION_PATCH": "11",
+    },
     visibility = [],
     deps = [":pin-project-internal-1.1.11"],
 )
@@ -23480,6 +23498,12 @@ cargo.rust_library(
     crate = "pin_project_internal",
     crate_root = "pin-project-internal-1.1.11.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.1.11",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "1",
+        "CARGO_PKG_VERSION_PATCH": "11",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
@@ -26660,6 +26684,12 @@ cargo.rust_library(
     crate = "ref_cast",
     crate_root = "ref-cast-1.0.25.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.0.25",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "25",
+    },
     visibility = [],
     deps = [":ref-cast-impl-1.0.25"],
 )
@@ -26684,6 +26714,12 @@ cargo.rust_library(
     crate = "ref_cast_impl",
     crate_root = "ref-cast-impl-1.0.25.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.0.25",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "25",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
