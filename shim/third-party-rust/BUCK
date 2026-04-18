@@ -12866,6 +12866,12 @@ cargo.rust_library(
     ],
 )
 
+alias(
+    name = "filedescriptor",
+    actual = ":filedescriptor-0.8.3",
+    visibility = ["PUBLIC"],
+)
+
 http_archive(
     name = "filedescriptor-0.8.3.crate",
     sha256 = "e40758ed24c9b2eeb76c35fb0aebc66c626084edd827e07e1552279814c6682d",
