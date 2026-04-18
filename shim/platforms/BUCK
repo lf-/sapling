@@ -2,7 +2,7 @@ load("@prelude//platforms:defs.bzl", "execution_platform")
 
 execution_platform(
     name = "default",
-    cpu_configuration = "prelude//cpu:x86_64",
+    cpu_configuration = "prelude//cpu:arm64",
     os_configuration = "prelude//os:linux",
     use_windows_path_separators = False,
 )

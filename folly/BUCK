@@ -1,0 +1,33 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+# One pkg-config-backed folly lib; every //folly:<subtarget> alias points here.
+external_pkgconfig_library(
+    name = "folly",
+    package = "libfolly",
+    visibility = ["PUBLIC"],
+)
+
+# Aliases used by BUCK files across the tree. Add here as more surface appears.
+_FOLLY_SUBLIBS = [
+    "range",
+    "conv",
+    "exception",
+    "synchronized",
+    "memory",
+    "format",
+    "utility",
+    "optional",
+    "string",
+    "preprocessor",
+    "scope_guard",
+    "traits",
+    "try",
+    "unit",
+    "chrono",
+    "portability",
+]
+
+[
+    alias(name = n, actual = ":folly", visibility = ["PUBLIC"])
+    for n in _FOLLY_SUBLIBS
+]
