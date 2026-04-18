@@ -14,7 +14,11 @@ third-party = shim/third-party
 prelude = bundled
 
 [parser]
-target_platform_detector_spec = target:root//...->shim//platforms:default
+target_platform_detector_spec = \
+    target:root//...->shim//platforms:default \
+    target:shim//...->shim//platforms:default \
+    target:fbsource//...->shim//platforms:default \
+    target:third-party//...->shim//platforms:default
 
 [build]
 execution_platforms = shim//platforms:default

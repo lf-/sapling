@@ -1,6 +1,7 @@
 load("@prelude//toolchains:cxx.bzl", "system_cxx_toolchain")
 load("@prelude//toolchains:python.bzl", "system_python_bootstrap_toolchain")
 load("@prelude//toolchains:genrule.bzl", "system_genrule_toolchain")
+load("@prelude//toolchains:rust.bzl", "system_rust_toolchain")
 load("@prelude//tests:test_toolchain.bzl", "noop_test_toolchain")
 load("@prelude//toolchains:remote_test_execution.bzl", "remote_test_execution_toolchain")
 
@@ -21,6 +22,13 @@ system_python_bootstrap_toolchain(
 
 system_genrule_toolchain(
     name = "genrule",
+    visibility = ["PUBLIC"],
+)
+
+# Rustc on PATH from the nix shell handles everything.
+system_rust_toolchain(
+    name = "rust",
+    default_edition = "2021",
     visibility = ["PUBLIC"],
 )
 
