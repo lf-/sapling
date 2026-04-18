@@ -1199,3 +1199,4 @@ termios = "0.3.3"
 fail = { version = "0.5.1", features = ["failpoints"] }
 shell-escape = "0.1.5"
 syn1 = { version = "1.0", package = "syn", features = ["full", "extra-traits"] }
+coarsetime = "0.1.34"

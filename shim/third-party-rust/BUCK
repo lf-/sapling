@@ -6986,6 +6986,30 @@ cargo.rust_library(
 )
 
 alias(
+    name = "coarsetime",
+    actual = ":coarsetime-0.1.37",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "coarsetime-0.1.37.crate",
+    sha256 = "e58eb270476aa4fc7843849f8a35063e8743b4dbcdf6dd0f8ea0886980c204c2",
+    strip_prefix = "coarsetime-0.1.37",
+    urls = ["https://static.crates.io/crates/coarsetime/0.1.37/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "coarsetime-0.1.37",
+    srcs = [":coarsetime-0.1.37.crate"],
+    crate = "coarsetime",
+    crate_root = "coarsetime-0.1.37.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
+    deps = [":libc-0.2.185"],
+)
+
+alias(
     name = "codespan-reporting",
     actual = ":codespan-reporting-0.12.0",
     visibility = ["PUBLIC"],
