@@ -1,10 +1,5 @@
-# 156 rust crates that sapling references AND reindeer covers are aliased
-# straight to the reindeer-generated targets. The other 109 stay as empty
-# cxx_library placeholders so C++ FFI deps (e.g. shared_ptr on an FFI
-# struct) analyse; any Rust compilation against them would fail at link.
-#
-# Regenerate from /tmp/used-crates.txt vs /tmp/reindeer-targets.txt when the
-# reindeer crate set changes.
+# Auto-split between reindeer aliases and empty placeholder
+# cxx_library targets; regenerate after changing Cargo.toml.
 
 _ALIASED = [
     "ahash",
@@ -129,6 +124,7 @@ _ALIASED = [
     "sha1",
     "sha1-checked",
     "sha2",
+    "shellexpand",
     "shlex",
     "similar",
     "simple_asn1",
@@ -250,7 +246,6 @@ _PLACEHOLDERS = [
     "serde_regex",
     "serde_test",
     "shell-escape",
-    "shellexpand",
     "structopt",
     "subprocess",
     "syn1",
@@ -281,8 +276,6 @@ _PLACEHOLDERS = [
 [cxx_library(name = c, visibility = ["PUBLIC"]) for c in _PLACEHOLDERS]
 
 
-# cxx-core: rust/cxx.h from the cargo registry; reindeer's cxx gives
-# the rust-side library but not the C header.
 genrule(
     name = "cxx-core-headers",
     outs = {"cxx.h": ["rust/cxx.h"]},
