@@ -9747,6 +9747,42 @@ cargo.rust_library(
 )
 
 alias(
+    name = "dashmap-5",
+    actual = ":dashmap-5.5.3",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "dashmap-5.5.3.crate",
+    sha256 = "978747c1d849a7d2ee5e8adc0159961c48fb7e5db2f06af6723b80123bb53856",
+    strip_prefix = "dashmap-5.5.3",
+    urls = ["https://static.crates.io/crates/dashmap/5.5.3/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "dashmap-5.5.3",
+    srcs = [":dashmap-5.5.3.crate"],
+    crate = "dashmap",
+    crate_root = "dashmap-5.5.3.crate/src/lib.rs",
+    edition = "2018",
+    features = [
+        "rayon",
+        "serde",
+    ],
+    visibility = [],
+    deps = [
+        ":cfg-if-1.0.4",
+        ":hashbrown-0.14.5",
+        ":lock_api-0.4.14",
+        ":once_cell-1.21.4",
+        ":parking_lot_core-0.9.12",
+        ":rayon-1.12.0",
+        ":serde-1.0.228",
+    ],
+)
+
+alias(
     name = "dashmap",
     actual = ":dashmap-7.0.0-rc2",
     visibility = ["PUBLIC"],
@@ -9766,6 +9802,10 @@ cargo.rust_library(
     crate = "dashmap",
     crate_root = "dashmap-7.0.0-rc2.crate/src/lib.rs",
     edition = "2021",
+    features = [
+        "rayon",
+        "serde",
+    ],
     visibility = [],
     deps = [
         ":cfg-if-1.0.4",
@@ -9774,6 +9814,8 @@ cargo.rust_library(
         ":hashbrown-0.15.5",
         ":lock_api-0.4.14",
         ":parking_lot_core-0.9.12",
+        ":rayon-1.12.0",
+        ":serde-1.0.228",
     ],
 )
 
