@@ -9,6 +9,10 @@ _NATIVE_DROP = [
 def _drop_unknown(kwargs):
     for k in _NATIVE_DROP:
         kwargs.pop(k, None)
+    # ci.skip_target() etc. return None which shows up inside labels lists;
+    # filter those out so attrs.list(attrs.string()) coercion passes.
+    if "labels" in kwargs and type(kwargs["labels"]) == "list":
+        kwargs["labels"] = [l for l in kwargs["labels"] if l != None]
     return kwargs
 
 def buck_genrule(**kwargs):

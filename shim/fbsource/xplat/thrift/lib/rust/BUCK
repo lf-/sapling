@@ -1,0 +1,9 @@
+# fbthrift Rust runtime: forwards to the same shim//third-party-rust
+# entry (sapling's thrift-types pulls this in via the //thrift/lib/rust:
+# fbthrift alias in fbcode).
+rust_library(
+    name = "fbthrift",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)

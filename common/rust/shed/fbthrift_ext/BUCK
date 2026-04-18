@@ -1,0 +1,7 @@
+# Meta-internal fbthrift extension stubs. Empty rust_library placeholders
+# so dependent crates analyse.
+_NAMES = ["socket", "tls", "tokio", "metadata", "client", "server", "transport"]
+[
+    rust_library(name = n, srcs = ["lib.rs"], crate_root = "lib.rs", visibility = ["PUBLIC"])
+    for n in _NAMES
+]
