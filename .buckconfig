@@ -1,0 +1,19 @@
+[cells]
+root = .
+fbcode = .
+fbsource = shim/fbsource
+shim = shim
+prelude = prelude
+config = shim/config
+toolchains = shim/toolchains
+ovr_config = shim/ovr_config
+fbcode_macros = shim/fbcode_macros
+
+[external_cells]
+prelude = bundled
+
+[parser]
+target_platform_detector_spec = target:root//...->shim//platforms:default
+
+[build]
+execution_platforms = shim//platforms:default

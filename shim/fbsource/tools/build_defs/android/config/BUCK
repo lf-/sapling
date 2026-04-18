@@ -1,0 +1,3 @@
+constraint_setting(name = "build_mode")
+constraint_value(name = "build_mode_opt", constraint_setting = ":build_mode", visibility = ["PUBLIC"])
+constraint_value(name = "build_mode_dev", constraint_setting = ":build_mode", visibility = ["PUBLIC"])

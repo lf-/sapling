@@ -1,0 +1,6 @@
+alias(name = "arm32",   actual = "prelude//cpu:arm32",   visibility = ["PUBLIC"])
+alias(name = "arm64",   actual = "prelude//cpu:arm64",   visibility = ["PUBLIC"])
+alias(name = "riscv64", actual = "prelude//cpu:riscv64", visibility = ["PUBLIC"])
+alias(name = "wasm32",  actual = "prelude//cpu:wasm32",  visibility = ["PUBLIC"])
+alias(name = "x86_32",  actual = "prelude//cpu:x86_32",  visibility = ["PUBLIC"])
+alias(name = "x86_64",  actual = "prelude//cpu:x86_64",  visibility = ["PUBLIC"])
