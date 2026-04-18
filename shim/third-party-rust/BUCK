@@ -26689,9 +26689,38 @@ cargo.rust_library(
         "CARGO_PKG_VERSION_MAJOR": "1",
         "CARGO_PKG_VERSION_MINOR": "0",
         "CARGO_PKG_VERSION_PATCH": "25",
+        "OUT_DIR": "$(location :ref-cast-1.0.25-build-script-run[out_dir])",
     },
+    rustc_flags = ["@$(location :ref-cast-1.0.25-build-script-run[rustc_flags])"],
     visibility = [],
     deps = [":ref-cast-impl-1.0.25"],
+)
+
+cargo.rust_binary(
+    name = "ref-cast-1.0.25-build-script-build",
+    srcs = [":ref-cast-1.0.25.crate"],
+    crate = "build_script_build",
+    crate_root = "ref-cast-1.0.25.crate/build.rs",
+    edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.0.25",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "25",
+    },
+    visibility = [],
+)
+
+buildscript_run(
+    name = "ref-cast-1.0.25-build-script-run",
+    package_name = "ref-cast",
+    buildscript_rule = ":ref-cast-1.0.25-build-script-build",
+    env = {
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "25",
+    },
+    version = "1.0.25",
 )
 
 alias(
