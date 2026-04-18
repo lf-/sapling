@@ -11,6 +11,8 @@ def rust_library(
         rustc_flags = None,
         edition = None,
         proc_macro = False,
+        mapped_srcs = None,
+        env = None,
         test_deps = None,
         visibility = None,
         **_kwargs):
@@ -28,6 +30,8 @@ def rust_library(
         rustc_flags = rustc_flags or [],
         edition = edition or "2024",
         proc_macro = proc_macro,
+        mapped_srcs = mapped_srcs or {},
+        env = env or {},
         visibility = visibility or ["PUBLIC"],
     )
     # Expose <name>@header so C++ FFI consumers resolve.
