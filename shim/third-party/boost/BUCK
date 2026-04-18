@@ -1,0 +1,7 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(
+    name = "boost",
+    package = "boost",
+    visibility = ["PUBLIC"],
+)

@@ -1,0 +1,5 @@
+prebuilt_cxx_library(
+    name = "boost_uuid",
+    exported_linker_flags = ["-lboost_uuid"],
+    visibility = ["PUBLIC"],
+)

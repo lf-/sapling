@@ -1,0 +1,5 @@
+prebuilt_cxx_library(
+    name = "dl",
+    exported_linker_flags = ["-ldl"],
+    visibility = ["PUBLIC"],
+)

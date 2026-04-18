@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "zlib", package = "zlib", visibility = ["PUBLIC"])
+alias(name = "z", actual = ":zlib", visibility = ["PUBLIC"])

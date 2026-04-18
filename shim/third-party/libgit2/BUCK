@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "libgit2", package = "libgit2", visibility = ["PUBLIC"])
+alias(name = "git2", actual = ":libgit2", visibility = ["PUBLIC"])

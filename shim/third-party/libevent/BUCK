@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "libevent", package = "libevent", visibility = ["PUBLIC"])
+alias(name = "event", actual = ":libevent", visibility = ["PUBLIC"])

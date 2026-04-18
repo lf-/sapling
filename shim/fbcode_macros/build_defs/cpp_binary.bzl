@@ -15,6 +15,7 @@ def cpp_binary(
         name = name,
         srcs = fbcode_srcs(srcs),
         headers = fbcode_headers(headers),
+        header_namespace = "",
         deps = (deps or []) + expand_external_deps(external_deps),
         compiler_flags = compiler_flags or [],
         preprocessor_flags = preprocessor_flags or [],

@@ -1,0 +1,5 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "openssl", package = "openssl", visibility = ["PUBLIC"])
+external_pkgconfig_library(name = "ssl", package = "libssl", visibility = ["PUBLIC"])
+external_pkgconfig_library(name = "crypto", package = "libcrypto", visibility = ["PUBLIC"])

@@ -1,0 +1,5 @@
+prebuilt_cxx_library(
+    name = "boost_filesystem",
+    exported_linker_flags = ["-lboost_filesystem"],
+    visibility = ["PUBLIC"],
+)

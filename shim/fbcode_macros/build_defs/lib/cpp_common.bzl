@@ -1,11 +1,14 @@
 def expand_external_deps(external_deps):
+    # external_deps is a list of tuples like ("glibc", None, "pthread") or
+    # ("openssl", None). Map every entry to third-party//<libname>:<libname>
+    # (system lib shims live at shim/third-party/<libname>/BUCK).
     result = []
     for dep in external_deps or []:
         if type(dep) == "tuple":
             libname = dep[2] if len(dep) >= 3 else dep[0]
         else:
             libname = dep
-        result.append("shim//third-party:" + libname)
+        result.append("third-party//{0}:{0}".format(libname))
     return result
 
 def fbcode_srcs(srcs):
@@ -24,17 +27,17 @@ def fbcode_srcs(srcs):
     return (native.glob(plain) if plain else []) + other
 
 def fbcode_headers(headers):
-    # Buck2 cxx_library with header_namespace=<package> makes
-    # `#include "eden/fs/digest/Blake3.h"` work when the target lives at
-    # eden/fs/digest.
+    # fbcode includes headers at their full repo path, e.g.
+    # `#include "eden/fs/digest/Blake3.h"`. We build a dict remapping each
+    # header to its fbcode path and pair it with header_namespace="" on
+    # the cxx_library call.
     #
-    # Headers are filtered through glob() so generated-but-not-yet-wired
-    # headers (e.g. eden-config.h) don't fail parsing — they just
-    # silently drop out. We revisit when genrule-backed headers land.
+    # Generated-but-not-yet-wired headers (e.g. eden-config.h) get
+    # filtered via glob so parsing doesn't hard-fail; they just drop.
     if not headers:
-        return []
+        return {}
+    base = native.package_name()
     if type(headers) == "dict":
-        names = list(headers.values())
-    else:
-        names = list(headers)
-    return native.glob(names)
+        return {k: v for k, v in headers.items()}
+    existing = native.glob(list(headers))
+    return {base + "/" + h: h for h in existing}

@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "libdwarf", package = "libdwarf", visibility = ["PUBLIC"])
+alias(name = "dwarf", actual = ":libdwarf", visibility = ["PUBLIC"])

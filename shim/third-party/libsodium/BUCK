@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "libsodium", package = "libsodium", visibility = ["PUBLIC"])
+alias(name = "sodium", actual = ":libsodium", visibility = ["PUBLIC"])

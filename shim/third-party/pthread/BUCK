@@ -1,0 +1,5 @@
+prebuilt_cxx_library(
+    name = "pthread",
+    exported_linker_flags = ["-lpthread"],
+    visibility = ["PUBLIC"],
+)

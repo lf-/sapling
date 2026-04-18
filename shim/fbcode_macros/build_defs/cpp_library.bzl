@@ -21,14 +21,19 @@ def cpp_library(
         preprocessor_flags = None,
         visibility = None,
         **_kwargs):
-    # header_namespace defaults to the target's package path, so consumers
-    # that write `#include "eden/fs/digest/Blake3.h"` resolve correctly
-    # without any per-target config.
+    # In addition to the consumer-facing exported_headers, implicitly pick
+    # up every *.h in the package as a *private* header rooted at its
+    # fbcode path. This matches fbcode's implicit `#include "eden/..."`
+    # resolution from sources in the same target.
+    all_pkg_headers = native.glob(["**/*.h"])
+    base = native.package_name()
+    private_headers_dict = {base + "/" + h: h for h in all_pkg_headers}
     native.cxx_library(
         name = name,
         srcs = fbcode_srcs(srcs),
-        headers = fbcode_headers(headers),
+        headers = private_headers_dict | fbcode_headers(headers),
         exported_headers = fbcode_headers(exported_headers or headers),
+        header_namespace = "",
         deps = (deps or []) + expand_external_deps(external_deps),
         exported_deps = (exported_deps or []) + expand_external_deps(exported_external_deps),
         compiler_flags = compiler_flags or [],

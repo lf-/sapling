@@ -1,0 +1,4 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "xxHash", package = "libxxhash", visibility = ["PUBLIC"])
+alias(name = "xxhash", actual = ":xxHash", visibility = ["PUBLIC"])
