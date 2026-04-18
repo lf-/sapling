@@ -5507,9 +5507,11 @@ cargo.rust_library(
     edition = "2021",
     features = [
         "default",
+        "serde",
         "std",
     ],
     visibility = [],
+    deps = [":serde-1.0.228"],
 )
 
 alias(
