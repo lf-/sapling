@@ -1,0 +1,7 @@
+# Placeholder for Meta-internal hostcaps — no real impl available in OSS.
+rust_library(
+    name = "hostcaps",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)

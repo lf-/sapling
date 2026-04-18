@@ -10,12 +10,13 @@ def rust_library(
         features = None,
         rustc_flags = None,
         edition = None,
+        proc_macro = False,
         test_deps = None,
         visibility = None,
         **_kwargs):
-    # Forward to prelude's rust_library, dropping fbcode-specific kwargs.
-    # Many sapling rust_library calls set autocargo, compatible_with,
-    # labels, named_deps, etc. — we drop them via **_kwargs.
+    # Forward to prelude's rust_library, dropping fbcode-specific kwargs
+    # (autocargo, compatible_with, labels, unittests, doctests, …) via
+    # **_kwargs.
     native.rust_library(
         name = name,
         srcs = srcs or [],
@@ -26,6 +27,7 @@ def rust_library(
         features = features or [],
         rustc_flags = rustc_flags or [],
         edition = edition or "2021",
+        proc_macro = proc_macro,
         visibility = visibility or ["PUBLIC"],
     )
     # Expose <name>@header so C++ FFI consumers resolve.

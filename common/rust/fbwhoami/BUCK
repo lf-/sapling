@@ -1,0 +1,7 @@
+# Placeholder for Meta-internal fbwhoami — no real impl available in OSS.
+rust_library(
+    name = "fbwhoami",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)

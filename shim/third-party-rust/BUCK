@@ -32891,6 +32891,9 @@ cargo.rust_library(
     crate = "thiserror_impl",
     crate_root = "thiserror-impl-1.0.69.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION_PATCH": "69",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
@@ -32920,6 +32923,9 @@ cargo.rust_library(
     crate = "thiserror_impl",
     crate_root = "thiserror-impl-2.0.18.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION_PATCH": "18",
+    },
     proc_macro = True,
     visibility = [],
     deps = [
