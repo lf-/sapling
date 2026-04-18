@@ -1,0 +1,1 @@
+alias(name = "module_metadata_h", actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"])

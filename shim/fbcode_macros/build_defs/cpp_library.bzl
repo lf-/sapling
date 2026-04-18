@@ -21,18 +21,19 @@ def cpp_library(
         preprocessor_flags = None,
         visibility = None,
         **_kwargs):
-    # In addition to the consumer-facing exported_headers, implicitly pick
-    # up every *.h in the package as a *private* header rooted at its
-    # fbcode path. This matches fbcode's implicit `#include "eden/..."`
-    # resolution from sources in the same target.
+    # fbcode auto-exports every *.h in the target package (that's its
+    # `auto_headers` default). Mirror that by globbing the dir and feeding
+    # the full set in as both private and exported headers — consumers
+    # across targets pick up any header, matching the fbcode include
+    # convention.
     all_pkg_headers = native.glob(["**/*.h"])
     base = native.package_name()
-    private_headers_dict = {base + "/" + h: h for h in all_pkg_headers}
+    auto_headers_dict = {base + "/" + h: h for h in all_pkg_headers}
     native.cxx_library(
         name = name,
         srcs = fbcode_srcs(srcs),
-        headers = private_headers_dict | fbcode_headers(headers),
-        exported_headers = fbcode_headers(exported_headers or headers),
+        headers = auto_headers_dict | fbcode_headers(headers),
+        exported_headers = auto_headers_dict | fbcode_headers(exported_headers or headers),
         header_namespace = "",
         deps = (deps or []) + expand_external_deps(external_deps),
         exported_deps = (exported_deps or []) + expand_external_deps(exported_external_deps),

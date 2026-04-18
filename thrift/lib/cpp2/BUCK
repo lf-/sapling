@@ -1,0 +1,2 @@
+_NAMES = ["flags", "server"]
+[alias(name = n, actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"]) for n in _NAMES]

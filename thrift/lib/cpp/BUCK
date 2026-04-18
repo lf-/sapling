@@ -1,0 +1,1 @@
+alias(name = "event_handler_base", actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"])

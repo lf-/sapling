@@ -1,0 +1,7 @@
+# common/base is Meta-internal build metadata (git sha, build mode, etc.).
+# Provide an empty placeholder so dependers can compile but no real info
+# is injected.
+cxx_library(
+    name = "build_info_values",
+    visibility = ["PUBLIC"],
+)

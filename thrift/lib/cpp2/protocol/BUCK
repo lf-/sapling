@@ -1,0 +1,1 @@
+alias(name = "protocol", actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"])

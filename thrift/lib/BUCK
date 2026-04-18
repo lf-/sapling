@@ -1,0 +1,18 @@
+# All fbthrift C++ runtime libs from nixpkgs fbthrift. Sub-BUCKs alias
+# every referenced //thrift/lib/...:<name> target to one of these.
+
+prebuilt_cxx_library(
+    name = "thriftcpp2",
+    exported_linker_flags = [
+        "-lthriftcpp2",
+        "-lthriftprotocol",
+        "-lthriftmetadata",
+        "-lthrift-core",
+        "-lasync",
+        "-lconcurrency",
+        "-ltransport",
+        "-lruntime",
+        "-lrpcmetadata",
+    ],
+    visibility = ["PUBLIC"],
+)

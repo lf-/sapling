@@ -1,0 +1,2 @@
+_NAMES = ["cpp2_conn_context", "parallel_concurrency_controller", "round_robin_request_pile"]
+[alias(name = n, actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"]) for n in _NAMES]

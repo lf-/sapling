@@ -1,0 +1,1 @@
+alias(name = "thread_manager", actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"])

@@ -1,0 +1,2 @@
+_NAMES = ["header_client_channel", "rocket_client_channel", "server_stream"]
+[alias(name = n, actual = "//thrift/lib:thriftcpp2", visibility = ["PUBLIC"]) for n in _NAMES]
