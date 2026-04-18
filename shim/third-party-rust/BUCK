@@ -33013,6 +33013,12 @@ cargo.rust_library(
     visibility = [],
 )
 
+alias(
+    name = "syn1",
+    actual = ":syn-1.0.109",
+    visibility = ["PUBLIC"],
+)
+
 http_archive(
     name = "syn-1.0.109.crate",
     sha256 = "72b64191b275b66ffe2469e8af2c1cfe3bafa67b529ead792a6d0160888b4237",
@@ -37152,15 +37158,24 @@ cargo.rust_library(
         "atomic",
         "default",
         "rng",
+        "rng-getrandom",
         "serde",
+        "sha1",
         "std",
+        "uuid-rng-internal-lib",
         "v1",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
     ],
     visibility = [],
     deps = [
         ":atomic-0.6.1",
         ":getrandom-0.4.2",
         ":serde_core-1.0.228",
+        ":sha1_smol-1.0.1",
     ],
 )
 
