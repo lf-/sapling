@@ -119,28 +119,41 @@ def thrift_library(
 
     base = native.package_name()
 
-    # Stage this target's .thrift files at their fbcode repo-relative paths
-    # so cross-file includes in dependers resolve. Other thrift_library
-    # targets consume this via $(location :<name>__thrift_sources).
-    thrift_sources_map = {}
-    for thrift_src in thrift_srcs.keys():
-        fbcode_path = base + "/" + thrift_src
-        thrift_sources_map[fbcode_path] = thrift_src
-    native.filegroup(
-        name = name + "__thrift_sources",
-        srcs = thrift_sources_map,
-        copy = True,
-        visibility = ["PUBLIC"],
-    )
-
     # Deps referenced as thrift_library targets contribute their own
-    # .thrift files via their __thrift_sources subtarget.
+    # .thrift files (transitively) via their __thrift_sources subtarget.
     dep_src_targets = []
     for d in deps or []:
         # Skip thrift/annotation/* deps — those come from fbthrift include.
         if d.startswith("//thrift/annotation") or d.startswith("fbcode//thrift/annotation"):
             continue
         dep_src_targets.append(d + "__thrift_sources")
+
+    # Stage this target's .thrift files at their fbcode repo-relative
+    # paths *and* copy every dep's __thrift_sources into the same tree so
+    # the staging dir is a transitive closure. This makes every depender
+    # see the full include graph after one `cp -rL` from our location.
+    stage_own = "\n".join([
+        'mkdir -p "$OUT/{0}" && cp "$SRCDIR/{1}" "$OUT/{0}/{1}"'.format(
+            base + "/" + thrift_src.rsplit("/", 1)[0] if "/" in thrift_src else base,
+            thrift_src.rsplit("/", 1)[-1],
+        )
+        for thrift_src in thrift_srcs.keys()
+    ])
+    stage_deps_into_srcdir = "\n".join([
+        'cp -rL "$(location {0})"/. "$OUT"/'.format(d) for d in dep_src_targets
+    ])
+    native.genrule(
+        name = name + "__thrift_sources",
+        out = "thrift_sources",
+        srcs = list(thrift_srcs.keys()),
+        cmd = """
+set -eu
+mkdir -p "$OUT"
+{stage_own}
+{stage_deps}
+""".format(stage_own = stage_own, stage_deps = stage_deps_into_srcdir),
+        visibility = ["PUBLIC"],
+    )
 
     all_gen_srcs = []
     all_gen_headers = {}
@@ -166,11 +179,12 @@ def thrift_library(
             stem + s for s in _CPP2_COMMON_CPP + _CPP2_COMMON_H
         ])
 
-        # Each dep_src_target is a filegroup of .thrift files at their
-        # fbcode paths. Include them via $(location) so buck2 materializes
-        # them into the sandbox before the genrule runs.
+        # Each dep_src_target is a transitive-closure dir of .thrift files
+        # at their fbcode paths. One `cp -rL` per direct dep brings in
+        # everything transitively because each dep target already ran its
+        # own stage_deps recursion at build time.
         dep_src_cmd_parts = [
-            'cp -r "$(location {0})"/. .'.format(d)
+            'cp -rL "$(location {0})"/. .'.format(d)
             for d in dep_src_targets
         ]
         stage_deps = "\n".join(dep_src_cmd_parts)

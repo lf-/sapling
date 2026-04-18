@@ -32,12 +32,17 @@ def fbcode_headers(headers):
     # header to its fbcode path and pair it with header_namespace="" on
     # the cxx_library call.
     #
+    # For list form: glob each entry, prefix with the package path.
+    # For dict form: the key is the include path relative to the target
+    # dir; we prefix with the package path. The value stays as the
+    # source path relative to the BUCK file.
+    #
     # Generated-but-not-yet-wired headers (e.g. eden-config.h) get
     # filtered via glob so parsing doesn't hard-fail; they just drop.
     if not headers:
         return {}
     base = native.package_name()
     if type(headers) == "dict":
-        return {k: v for k, v in headers.items()}
+        return {base + "/" + k: v for k, v in headers.items()}
     existing = native.glob(list(headers))
     return {base + "/" + h: h for h in existing}
