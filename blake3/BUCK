@@ -1,0 +1,6 @@
+rust_library(
+    name = "blake3-constants-rust-nothrift",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)
