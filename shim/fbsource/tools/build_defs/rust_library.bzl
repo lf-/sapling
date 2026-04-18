@@ -1,16 +1,34 @@
-def rust_library(name, **_kwargs):
-    # Rust third-party ecosystem isn't wired yet (needs reindeer). Emit
-    # an empty placeholder cxx_library so C++ targets that list a rust
-    # crate as a dep still analyse. At link time these expose no
-    # symbols, so anything that actually pulls a Rust FFI surface fails
-    # with undefined references — expected until reindeer lands.
-    #
-    # Real buck2 rust_library creates a <name>@header subtarget for FFI
-    # consumers; we mirror that as a plain alias so dependers resolve.
-    native.cxx_library(
+load("@prelude//rust:cargo_package.bzl", "cargo")
+
+def rust_library(
+        name,
+        srcs = None,
+        crate = None,
+        crate_root = None,
+        deps = None,
+        named_deps = None,
+        features = None,
+        rustc_flags = None,
+        edition = None,
+        test_deps = None,
+        visibility = None,
+        **_kwargs):
+    # Forward to prelude's rust_library, dropping fbcode-specific kwargs.
+    # Many sapling rust_library calls set autocargo, compatible_with,
+    # labels, named_deps, etc. — we drop them via **_kwargs.
+    native.rust_library(
         name = name,
-        visibility = ["PUBLIC"],
+        srcs = srcs or [],
+        crate = crate,
+        crate_root = crate_root,
+        deps = deps or [],
+        named_deps = named_deps or {},
+        features = features or [],
+        rustc_flags = rustc_flags or [],
+        edition = edition or "2021",
+        visibility = visibility or ["PUBLIC"],
     )
+    # Expose <name>@header so C++ FFI consumers resolve.
     native.alias(
         name = name + "@header",
         actual = ":" + name,
