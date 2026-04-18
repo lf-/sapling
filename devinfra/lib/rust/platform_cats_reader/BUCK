@@ -1,0 +1,6 @@
+rust_library(
+    name = "platform_cats_reader",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)

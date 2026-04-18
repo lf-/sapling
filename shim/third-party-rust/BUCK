@@ -4592,6 +4592,195 @@ cargo.rust_library(
     ],
 )
 
+alias(
+    name = "blake3",
+    actual = ":blake3-1.8.4",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "blake3-1.8.4.crate",
+    sha256 = "4d2d5991425dfd0785aed03aedcf0b321d61975c9b5b3689c774a2610ae0b51e",
+    strip_prefix = "blake3-1.8.4",
+    sub_targets = [
+        "c/blake3.c",
+        "c/blake3.h",
+        "c/blake3_avx2_x86-64_unix.S",
+        "c/blake3_avx2_x86-64_windows_gnu.S",
+        "c/blake3_avx2_x86-64_windows_msvc.asm",
+        "c/blake3_avx512_x86-64_unix.S",
+        "c/blake3_avx512_x86-64_windows_gnu.S",
+        "c/blake3_avx512_x86-64_windows_msvc.asm",
+        "c/blake3_dispatch.c",
+        "c/blake3_impl.h",
+        "c/blake3_neon.c",
+        "c/blake3_portable.c",
+        "c/blake3_sse2_x86-64_unix.S",
+        "c/blake3_sse2_x86-64_windows_gnu.S",
+        "c/blake3_sse2_x86-64_windows_msvc.asm",
+        "c/blake3_sse41_x86-64_unix.S",
+        "c/blake3_sse41_x86-64_windows_gnu.S",
+        "c/blake3_sse41_x86-64_windows_msvc.asm",
+    ],
+    urls = ["https://static.crates.io/crates/blake3/1.8.4/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "blake3-1.8.4",
+    srcs = [":blake3-1.8.4.crate"],
+    crate = "blake3",
+    crate_root = "blake3-1.8.4.crate/src/lib.rs",
+    edition = "2024",
+    features = [
+        "default",
+        "std",
+    ],
+    platform = {
+        "linux-arm64": dict(
+            rustc_flags = ["--cfg=blake3_neon"],
+            deps = [":blake3-1.8.4-simd_neon-aarch64"],
+        ),
+        "linux-x86_64": dict(
+            rustc_flags = [
+                "--cfg=blake3_avx2_ffi",
+                "--cfg=blake3_avx512_ffi",
+                "--cfg=blake3_sse2_ffi",
+                "--cfg=blake3_sse41_ffi",
+            ],
+            deps = [
+                ":blake3-1.8.4-simd_x86_unix",
+                ":cpufeatures-0.3.0",
+            ],
+        ),
+        "macos-arm64": dict(
+            rustc_flags = ["--cfg=blake3_neon"],
+            deps = [":blake3-1.8.4-simd_neon-aarch64"],
+        ),
+        "macos-x86_64": dict(
+            rustc_flags = [
+                "--cfg=blake3_avx2_ffi",
+                "--cfg=blake3_avx512_ffi",
+                "--cfg=blake3_sse2_ffi",
+                "--cfg=blake3_sse41_ffi",
+            ],
+            deps = [
+                ":blake3-1.8.4-simd_x86_unix",
+                ":cpufeatures-0.3.0",
+            ],
+        ),
+        "windows-gnu": dict(
+            rustc_flags = [
+                "--cfg=blake3_avx2_ffi",
+                "--cfg=blake3_avx512_ffi",
+                "--cfg=blake3_sse2_ffi",
+                "--cfg=blake3_sse41_ffi",
+            ],
+            deps = [
+                ":blake3-1.8.4-simd_x86_windows_gnu",
+                ":cpufeatures-0.3.0",
+            ],
+        ),
+        "windows-msvc": dict(
+            rustc_flags = [
+                "--cfg=blake3_avx2_ffi",
+                "--cfg=blake3_avx512_ffi",
+                "--cfg=blake3_sse2_ffi",
+                "--cfg=blake3_sse41_ffi",
+            ],
+            deps = [
+                ":blake3-1.8.4-simd_x86_windows_msvc",
+                ":cpufeatures-0.3.0",
+            ],
+        ),
+    },
+    visibility = [],
+    deps = [
+        ":arrayref-0.3.9",
+        ":arrayvec-0.7.6",
+        ":cfg-if-1.0.4",
+        ":constant_time_eq-0.4.2",
+    ],
+)
+
+cxx_library(
+    name = "blake3-1.8.4-simd_neon-aarch64",
+    srcs = [":blake3-1.8.4.crate[c/blake3_neon.c]"],
+    headers = [
+        ":blake3-1.8.4.crate[c/blake3.h]",
+        ":blake3-1.8.4.crate[c/blake3_impl.h]",
+    ],
+    visibility = [],
+)
+
+cxx_library(
+    name = "blake3-1.8.4-simd_x86_unix",
+    srcs = [
+        ":blake3-1.8.4.crate[c/blake3.c]",
+        ":blake3-1.8.4.crate[c/blake3_avx2_x86-64_unix.S]",
+        ":blake3-1.8.4.crate[c/blake3_avx512_x86-64_unix.S]",
+        ":blake3-1.8.4.crate[c/blake3_dispatch.c]",
+        ":blake3-1.8.4.crate[c/blake3_portable.c]",
+        ":blake3-1.8.4.crate[c/blake3_sse2_x86-64_unix.S]",
+        ":blake3-1.8.4.crate[c/blake3_sse41_x86-64_unix.S]",
+    ],
+    headers = [
+        ":blake3-1.8.4.crate[c/blake3.h]",
+        ":blake3-1.8.4.crate[c/blake3_impl.h]",
+    ],
+    compatible_with = [
+        "prelude//os/constraints:linux",
+        "prelude//os/constraints:macos",
+    ],
+    compiler_flags = [
+        "-mavx512f",
+        "-mavx512vl",
+    ],
+    visibility = [],
+)
+
+cxx_library(
+    name = "blake3-1.8.4-simd_x86_windows_gnu",
+    srcs = [
+        ":blake3-1.8.4.crate[c/blake3.c]",
+        ":blake3-1.8.4.crate[c/blake3_avx2_x86-64_windows_gnu.S]",
+        ":blake3-1.8.4.crate[c/blake3_avx512_x86-64_windows_gnu.S]",
+        ":blake3-1.8.4.crate[c/blake3_dispatch.c]",
+        ":blake3-1.8.4.crate[c/blake3_portable.c]",
+        ":blake3-1.8.4.crate[c/blake3_sse2_x86-64_windows_gnu.S]",
+        ":blake3-1.8.4.crate[c/blake3_sse41_x86-64_windows_gnu.S]",
+    ],
+    headers = [
+        ":blake3-1.8.4.crate[c/blake3.h]",
+        ":blake3-1.8.4.crate[c/blake3_impl.h]",
+    ],
+    compatible_with = ["prelude//os/constraints:windows"],
+    compiler_flags = [
+        "-mavx512f",
+        "-mavx512vl",
+    ],
+    visibility = [],
+)
+
+cxx_library(
+    name = "blake3-1.8.4-simd_x86_windows_msvc",
+    srcs = [
+        ":blake3-1.8.4.crate[c/blake3.c]",
+        ":blake3-1.8.4.crate[c/blake3_avx2_x86-64_windows_msvc.asm]",
+        ":blake3-1.8.4.crate[c/blake3_avx512_x86-64_windows_msvc.asm]",
+        ":blake3-1.8.4.crate[c/blake3_dispatch.c]",
+        ":blake3-1.8.4.crate[c/blake3_portable.c]",
+        ":blake3-1.8.4.crate[c/blake3_sse2_x86-64_windows_msvc.asm]",
+        ":blake3-1.8.4.crate[c/blake3_sse41_x86-64_windows_msvc.asm]",
+    ],
+    headers = [
+        ":blake3-1.8.4.crate[c/blake3.h]",
+        ":blake3-1.8.4.crate[c/blake3_impl.h]",
+    ],
+    compatible_with = ["prelude//os/constraints:windows"],
+    visibility = [],
+)
+
 http_archive(
     name = "block-buffer-0.9.0.crate",
     sha256 = "4152116fd6e9dadb291ae18fc1ec3575ed6d84c29642d97890f4b4a3417297e4",
@@ -30812,6 +31001,29 @@ cargo.rust_library(
 )
 
 alias(
+    name = "shell-escape",
+    actual = ":shell-escape-0.1.5",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "shell-escape-0.1.5.crate",
+    sha256 = "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f",
+    strip_prefix = "shell-escape-0.1.5",
+    urls = ["https://static.crates.io/crates/shell-escape/0.1.5/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "shell-escape-0.1.5",
+    srcs = [":shell-escape-0.1.5.crate"],
+    crate = "shell_escape",
+    crate_root = "shell-escape-0.1.5.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+)
+
+alias(
     name = "shell-words",
     actual = ":shell-words-1.1.1",
     visibility = ["PUBLIC"],
@@ -38146,6 +38358,12 @@ cargo.rust_library(
     ],
 )
 
+alias(
+    name = "whoami",
+    actual = ":whoami-1.6.1",
+    visibility = ["PUBLIC"],
+)
+
 http_archive(
     name = "whoami-1.6.1.crate",
     sha256 = "5d4a4db5077702ca3015d3d02d74974948aba2ad9e12ab7df718ee64ccd7e97d",
@@ -38160,6 +38378,11 @@ cargo.rust_library(
     crate = "whoami",
     crate_root = "whoami-1.6.1.crate/src/lib.rs",
     edition = "2018",
+    features = [
+        "default",
+        "web",
+        "web-sys",
+    ],
     visibility = [],
 )
 

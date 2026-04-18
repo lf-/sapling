@@ -1,0 +1,9 @@
+# Meta-internal Rust bindings for folly types (IOBuf etc.). Stub out for
+# OSS — sapling code paths that actually call into these at runtime will
+# panic, but most parse-analyze-only consumers resolve fine.
+rust_library(
+    name = "iobuf",
+    srcs = ["lib.rs"],
+    crate_root = "lib.rs",
+    visibility = ["PUBLIC"],
+)
