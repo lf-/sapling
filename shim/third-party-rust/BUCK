@@ -12362,6 +12362,35 @@ cargo.rust_library(
 )
 
 alias(
+    name = "fn-error-context",
+    actual = ":fn-error-context-0.2.1",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "fn-error-context-0.2.1.crate",
+    sha256 = "2cd66269887534af4b0c3e3337404591daa8dc8b9b2b3db71f9523beb4bafb41",
+    strip_prefix = "fn-error-context-0.2.1",
+    urls = ["https://static.crates.io/crates/fn-error-context/0.2.1/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "fn-error-context-0.2.1",
+    srcs = [":fn-error-context-0.2.1.crate"],
+    crate = "fn_error_context",
+    crate_root = "fn-error-context-0.2.1.crate/src/lib.rs",
+    edition = "2018",
+    proc_macro = True,
+    visibility = [],
+    deps = [
+        ":proc-macro2-1.0.106",
+        ":quote-1.0.45",
+        ":syn-2.0.117",
+    ],
+)
+
+alias(
     name = "fnv",
     actual = ":fnv-1.0.7",
     visibility = ["PUBLIC"],
@@ -17934,22 +17963,9 @@ cargo.rust_library(
     },
     features = [
         "default",
+        "extra_traits",
         "std",
     ],
-    platform = {
-        "linux-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "linux-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-    },
     rustc_flags = ["@$(location :libc-0.2.185-build-script-run[rustc_flags])"],
     visibility = [],
 )
@@ -17962,22 +17978,9 @@ cargo.rust_binary(
     edition = "2021",
     features = [
         "default",
+        "extra_traits",
         "std",
     ],
-    platform = {
-        "linux-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "linux-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-    },
     visibility = [],
 )
 
@@ -17987,22 +17990,9 @@ buildscript_run(
     buildscript_rule = ":libc-0.2.185-build-script-build",
     features = [
         "default",
+        "extra_traits",
         "std",
     ],
-    platform = {
-        "linux-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "linux-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-arm64": dict(
-            features = ["extra_traits"],
-        ),
-        "macos-x86_64": dict(
-            features = ["extra_traits"],
-        ),
-    },
     version = "0.2.185",
 )
 
@@ -20114,6 +20104,12 @@ cargo.rust_library(
     deps = [":smallvec-1.15.1"],
 )
 
+alias(
+    name = "nix",
+    actual = ":nix-0.30.1",
+    visibility = ["PUBLIC"],
+)
+
 http_archive(
     name = "nix-0.30.1.crate",
     sha256 = "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6",
@@ -20130,13 +20126,37 @@ cargo.rust_library(
     edition = "2021",
     features = [
         "default",
+        "dir",
+        "event",
         "feature",
+        "fs",
+        "hostname",
+        "inotify",
+        "ioctl",
+        "memoffset",
+        "mman",
+        "mount",
+        "net",
+        "poll",
+        "process",
+        "ptrace",
+        "reboot",
+        "resource",
+        "sched",
+        "signal",
+        "socket",
+        "term",
+        "time",
+        "uio",
+        "user",
+        "zerocopy",
     ],
     visibility = [],
     deps = [
         ":bitflags-2.11.1",
         ":cfg-if-1.0.4",
         ":libc-0.2.185",
+        ":memoffset-0.9.1",
     ],
 )
 

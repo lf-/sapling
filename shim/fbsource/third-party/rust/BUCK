@@ -1,5 +1,5 @@
-# 154 rust crates that sapling references AND reindeer covers are aliased
-# straight to the reindeer-generated targets. The other 111 stay as empty
+# 156 rust crates that sapling references AND reindeer covers are aliased
+# straight to the reindeer-generated targets. The other 109 stay as empty
 # cxx_library placeholders so C++ FFI deps (e.g. shared_ptr on an FFI
 # struct) analyse; any Rust compilation against them would fail at link.
 #
@@ -53,6 +53,7 @@ _ALIASED = [
     "filetime",
     "flate2",
     "flume",
+    "fn-error-context",
     "fs-err",
     "futures",
     "futures-util",
@@ -89,6 +90,7 @@ _ALIASED = [
     "mime",
     "mockall",
     "multimap",
+    "nix",
     "nom",
     "nonzero_ext",
     "notify",
@@ -193,7 +195,6 @@ _PLACEHOLDERS = [
     "fail",
     "faster-hex",
     "filedescriptor",
-    "fn-error-context",
     "futures-old",
     "git2",
     "gix-actor",
@@ -224,7 +225,6 @@ _PLACEHOLDERS = [
     "moka",
     "mysql_async",
     "mysql_common",
-    "nix",
     "ntapi",
     "num",
     "open",
@@ -281,10 +281,8 @@ _PLACEHOLDERS = [
 [cxx_library(name = c, visibility = ["PUBLIC"]) for c in _PLACEHOLDERS]
 
 
-# cxx-core: sapling's BUCK files use this name for the C++ side of the
-# cxx rust crate. The reindeer-generated shim//third-party-rust:cxx is the
-# rust-side library; the C++ header rust/cxx.h is discovered by scanning
-# the cargo registry (same pattern shell.nix uses).
+# cxx-core: rust/cxx.h from the cargo registry; reindeer's cxx gives
+# the rust-side library but not the C header.
 genrule(
     name = "cxx-core-headers",
     outs = {"cxx.h": ["rust/cxx.h"]},
