@@ -26,7 +26,7 @@ def rust_library(
         named_deps = named_deps or {},
         features = features or [],
         rustc_flags = rustc_flags or [],
-        edition = edition or "2021",
+        edition = edition or "2024",
         proc_macro = proc_macro,
         visibility = visibility or ["PUBLIC"],
     )
