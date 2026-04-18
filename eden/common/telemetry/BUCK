@@ -1,0 +1,9 @@
+_NAMES = [
+    "log_info",
+    "scribe_logger",
+    "structured_logger",
+    "structured_logger_factory",
+    "telemetry",
+]
+
+[alias(name = n, actual = "//eden/common:telemetry", visibility = ["PUBLIC"]) for n in _NAMES]

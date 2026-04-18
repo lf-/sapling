@@ -1,0 +1,29 @@
+# Auto-generated alias hub for nix-provided libedencommon_utils.
+_NAMES = [
+    "bug",
+    "case_sensitivity",
+    "enum",
+    "errno_utils",
+    "fault_injector",
+    "file_utils",
+    "fsdetect",
+    "immediate_future",
+    "io",
+    "match",
+    "option_set",
+    "path",
+    "process",
+    "process_info_cache",
+    "ref_ptr",
+    "string",
+    "stringconv",
+    "synchronized",
+    "sysctl_util",
+    "system_error",
+    "throw",
+    "user_info",
+    "utf8",
+    "utils",
+]
+
+[alias(name = n, actual = "//eden/common:utils", visibility = ["PUBLIC"]) for n in _NAMES]

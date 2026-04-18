@@ -6,27 +6,7 @@ fbcode convention: headers are included from the fbcode root, e.g.
 header_namespace = "" and remapping each header to its full fbcode path.
 """
 
-def _expand_external_deps(external_deps):
-    # external_deps is a list of tuples (repo, version, libname) or (repo, version).
-    # Map to pkg-config-style deps inside shim.
-    result = []
-    for dep in external_deps or []:
-        if type(dep) == "tuple":
-            repo = dep[0]
-            libname = dep[2] if len(dep) >= 3 else repo
-        else:
-            repo = dep
-            libname = dep
-        result.append("shim//third-party:" + libname)
-    return result
-
-def _fbcode_headers(headers):
-    if not headers:
-        return {}
-    base = native.package_name()
-    if type(headers) == "dict":
-        return {k: v for k, v in headers.items()}
-    return {base + "/" + h: h for h in headers}
+load("@fbcode_macros//build_defs/lib:cpp_common.bzl", "expand_external_deps", "fbcode_headers", "fbcode_srcs")
 
 def cpp_library(
         name,
@@ -41,14 +21,16 @@ def cpp_library(
         preprocessor_flags = None,
         visibility = None,
         **_kwargs):
+    # header_namespace defaults to the target's package path, so consumers
+    # that write `#include "eden/fs/digest/Blake3.h"` resolve correctly
+    # without any per-target config.
     native.cxx_library(
         name = name,
-        srcs = srcs or [],
-        headers = _fbcode_headers(headers),
-        exported_headers = _fbcode_headers(exported_headers or headers),
-        header_namespace = "",
-        deps = (deps or []) + _expand_external_deps(external_deps),
-        exported_deps = (exported_deps or []) + _expand_external_deps(exported_external_deps),
+        srcs = fbcode_srcs(srcs),
+        headers = fbcode_headers(headers),
+        exported_headers = fbcode_headers(exported_headers or headers),
+        deps = (deps or []) + expand_external_deps(external_deps),
+        exported_deps = (exported_deps or []) + expand_external_deps(exported_external_deps),
         compiler_flags = compiler_flags or [],
         preprocessor_flags = preprocessor_flags or [],
         visibility = visibility or ["PUBLIC"],

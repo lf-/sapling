@@ -8,6 +8,7 @@ config = shim/config
 toolchains = shim/toolchains
 ovr_config = shim/ovr_config
 fbcode_macros = shim/fbcode_macros
+third-party = shim/third-party
 
 [external_cells]
 prelude = bundled

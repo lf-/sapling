@@ -1,0 +1,6 @@
+# cpptoml is a header-only library in nixpkgs.
+# Headers found via NIX_CFLAGS_COMPILE.
+prebuilt_cxx_library(
+    name = "cpptoml",
+    visibility = ["PUBLIC"],
+)

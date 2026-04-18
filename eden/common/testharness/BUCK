@@ -1,0 +1,1 @@
+alias(name = "temp_file", actual = "//eden/common:testharness", visibility = ["PUBLIC"])

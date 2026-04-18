@@ -1,0 +1,7 @@
+# google benchmark is nix-provided but has no .pc file.
+# Headers found via NIX_CFLAGS_COMPILE; linker finds libs via NIX_LDFLAGS.
+prebuilt_cxx_library(
+    name = "benchmark",
+    exported_linker_flags = ["-lbenchmark"],
+    visibility = ["PUBLIC"],
+)

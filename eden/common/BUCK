@@ -1,0 +1,33 @@
+# Root of the edencommon shim. Individual subdirs (utils, telemetry, os,
+# testharness) own alias BUCKs that redirect each //eden/common/<dir>:<name>
+# to one of four nix-provided libraries:
+#   libedencommon_utils.so
+#   libedencommon_telemetry.so
+#   libedencommon_os.so
+#   libedencommon_testharness.so
+# NIX_CFLAGS_COMPILE supplies -isystem to the edencommon headers and
+# NIX_LDFLAGS supplies -L; the rules below only contribute `-l<name>`.
+
+prebuilt_cxx_library(
+    name = "utils",
+    exported_linker_flags = ["-ledencommon_utils"],
+    visibility = ["PUBLIC"],
+)
+
+prebuilt_cxx_library(
+    name = "telemetry",
+    exported_linker_flags = ["-ledencommon_telemetry"],
+    visibility = ["PUBLIC"],
+)
+
+prebuilt_cxx_library(
+    name = "os",
+    exported_linker_flags = ["-ledencommon_os"],
+    visibility = ["PUBLIC"],
+)
+
+prebuilt_cxx_library(
+    name = "testharness",
+    exported_linker_flags = ["-ledencommon_testharness"],
+    visibility = ["PUBLIC"],
+)

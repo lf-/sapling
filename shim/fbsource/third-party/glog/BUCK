@@ -1,0 +1,6 @@
+# glog — referenced as fbsource//third-party/glog/.* in some BUCK files.
+prebuilt_cxx_library(
+    name = "glog",
+    exported_linker_flags = ["-lglog"],
+    visibility = ["PUBLIC"],
+)

@@ -1,0 +1,5 @@
+prebuilt_cxx_library(
+    name = "systemd",
+    exported_linker_flags = ["-lsystemd"],
+    visibility = ["PUBLIC"],
+)

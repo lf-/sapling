@@ -1,0 +1,7 @@
+load("@prelude//third-party/pkgconfig.bzl", "external_pkgconfig_library")
+
+external_pkgconfig_library(name = "gtest", package = "gtest", visibility = ["PUBLIC"])
+external_pkgconfig_library(name = "gmock", package = "gmock", visibility = ["PUBLIC"])
+
+# gtest_headers is used by BUCK files that want only headers (no main).
+alias(name = "gtest_headers", actual = ":gtest", visibility = ["PUBLIC"])
