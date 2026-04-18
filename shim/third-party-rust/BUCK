@@ -5889,6 +5889,23 @@ cargo.rust_library(
     deps = [":smallvec-1.15.1"],
 )
 
+http_archive(
+    name = "cfg-if-0.1.10.crate",
+    sha256 = "4785bdd1c96b2a846b2bd7cc02e86b6b3dbf14e7e53446c4f54c92a361040822",
+    strip_prefix = "cfg-if-0.1.10",
+    urls = ["https://static.crates.io/crates/cfg-if/0.1.10/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "cfg-if-0.1.10",
+    srcs = [":cfg-if-0.1.10.crate"],
+    crate = "cfg_if",
+    crate_root = "cfg-if-0.1.10.crate/src/lib.rs",
+    edition = "2018",
+    visibility = [],
+)
+
 alias(
     name = "cfg-if",
     actual = ":cfg-if-1.0.4",
@@ -8184,6 +8201,24 @@ cargo.rust_library(
     ],
 )
 
+http_archive(
+    name = "crossbeam-channel-0.3.9.crate",
+    sha256 = "c8ec7fcd21571dc78f96cc96243cab8d8f035247c3efd16c687be154c3fa9efa",
+    strip_prefix = "crossbeam-channel-0.3.9",
+    urls = ["https://static.crates.io/crates/crossbeam-channel/0.3.9/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "crossbeam-channel-0.3.9",
+    srcs = [":crossbeam-channel-0.3.9.crate"],
+    crate = "crossbeam_channel",
+    crate_root = "crossbeam-channel-0.3.9.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [":crossbeam-utils-0.6.6"],
+)
+
 alias(
     name = "crossbeam-channel",
     actual = ":crossbeam-channel-0.5.15",
@@ -8325,6 +8360,45 @@ cargo.rust_library(
     ],
     visibility = [],
     deps = [":crossbeam-utils-0.8.21"],
+)
+
+http_archive(
+    name = "crossbeam-utils-0.6.6.crate",
+    sha256 = "04973fa96e96579258a5091af6003abde64af786b860f18622b82e026cca60e6",
+    strip_prefix = "crossbeam-utils-0.6.6",
+    urls = ["https://static.crates.io/crates/crossbeam-utils/0.6.6/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "crossbeam-utils-0.6.6",
+    srcs = [":crossbeam-utils-0.6.6.crate"],
+    crate = "crossbeam_utils",
+    crate_root = "crossbeam-utils-0.6.6.crate/src/lib.rs",
+    edition = "2015",
+    env = {
+        "CARGO_CRATE_NAME": "crossbeam_utils",
+        "CARGO_MANIFEST_DIR": "crossbeam-utils-0.6.6.crate",
+        "CARGO_PKG_AUTHORS": "The Crossbeam Project Developers",
+        "CARGO_PKG_DESCRIPTION": "Utilities for concurrent programming",
+        "CARGO_PKG_NAME": "crossbeam-utils",
+        "CARGO_PKG_REPOSITORY": "https://github.com/crossbeam-rs/crossbeam",
+        "CARGO_PKG_VERSION": "0.6.6",
+        "CARGO_PKG_VERSION_MAJOR": "0",
+        "CARGO_PKG_VERSION_MINOR": "6",
+        "CARGO_PKG_VERSION_PATCH": "6",
+        "CARGO_PKG_VERSION_PRE": "",
+    },
+    features = [
+        "default",
+        "lazy_static",
+        "std",
+    ],
+    visibility = [],
+    deps = [
+        ":cfg-if-0.1.10",
+        ":lazy_static-1.5.0",
+    ],
 )
 
 alias(
@@ -24080,6 +24154,30 @@ cargo.rust_library(
 )
 
 alias(
+    name = "pipe",
+    actual = ":pipe-0.2.0",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "pipe-0.2.0.crate",
+    sha256 = "d9f763a706963c2af5e4e7f5b29a93a42809568b857d73ab8c0c4ecf8edf7f8f",
+    strip_prefix = "pipe-0.2.0",
+    urls = ["https://static.crates.io/crates/pipe/0.2.0/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "pipe-0.2.0",
+    srcs = [":pipe-0.2.0.crate"],
+    crate = "pipe",
+    crate_root = "pipe-0.2.0.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [":crossbeam-channel-0.3.9"],
+)
+
+alias(
     name = "piper",
     actual = ":piper-0.2.5",
     visibility = ["PUBLIC"],
@@ -33431,6 +33529,12 @@ buildscript_run(
     package_name = "terminfo",
     buildscript_rule = ":terminfo-0.9.0-build-script-build",
     version = "0.9.0",
+)
+
+alias(
+    name = "termios",
+    actual = ":termios-0.3.3",
+    visibility = ["PUBLIC"],
 )
 
 http_archive(

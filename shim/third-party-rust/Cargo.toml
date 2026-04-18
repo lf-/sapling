@@ -1197,3 +1197,5 @@ yasna = "0.5.2"
 fn-error-context = "0.2.1"
 shellexpand = "2.1.2"
 termwiz = { version = "0.23.3", default-features = false }
+pipe = "0.2.0"
+termios = "0.3.3"
