@@ -1,0 +1,7 @@
+# wildmatch is a watchman-shipped header-only glob matcher. Not packaged
+# by nixpkgs — we'd need to vendor it to build anything that links this.
+# Placeholder lets dependers analyse.
+cxx_library(
+    name = "wildmatch",
+    visibility = ["PUBLIC"],
+)

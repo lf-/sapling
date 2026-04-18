@@ -14,3 +14,6 @@ cpp_library(
         ("glibc", None, "rt"),
     ],
 )
+
+# Meta-internal; stubbed for OSS.
+cxx_library(name = "thread_pool_executor_counters", visibility = ["PUBLIC"])

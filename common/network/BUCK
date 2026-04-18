@@ -1,0 +1,3 @@
+# Meta-internal common/network stubs — real impl uses Meta infra.
+cxx_library(name = "hostname", visibility = ["PUBLIC"])
+cxx_library(name = "util", visibility = ["PUBLIC"])

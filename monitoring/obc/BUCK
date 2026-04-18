@@ -1,0 +1,2 @@
+# Placeholder for Meta-internal monitoring/obc — empty cxx_library.
+cxx_library(name = "obc_lib", visibility = ["PUBLIC"])
