@@ -32845,6 +32845,12 @@ cargo.rust_library(
     crate = "thiserror",
     crate_root = "thiserror-1.0.69.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "1.0.69",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "69",
+    },
     visibility = [],
     deps = [":thiserror-impl-1.0.69"],
 )
@@ -32869,6 +32875,12 @@ cargo.rust_library(
     crate = "thiserror",
     crate_root = "thiserror-2.0.18.crate/src/lib.rs",
     edition = "2021",
+    env = {
+        "CARGO_PKG_VERSION": "2.0.18",
+        "CARGO_PKG_VERSION_MAJOR": "2",
+        "CARGO_PKG_VERSION_MINOR": "0",
+        "CARGO_PKG_VERSION_PATCH": "18",
+    },
     features = [
         "default",
         "std",
@@ -32892,6 +32904,9 @@ cargo.rust_library(
     crate_root = "thiserror-impl-1.0.69.crate/src/lib.rs",
     edition = "2021",
     env = {
+        "CARGO_PKG_VERSION": "1.0.69",
+        "CARGO_PKG_VERSION_MAJOR": "1",
+        "CARGO_PKG_VERSION_MINOR": "0",
         "CARGO_PKG_VERSION_PATCH": "69",
     },
     proc_macro = True,
@@ -32924,6 +32939,9 @@ cargo.rust_library(
     crate_root = "thiserror-impl-2.0.18.crate/src/lib.rs",
     edition = "2021",
     env = {
+        "CARGO_PKG_VERSION": "2.0.18",
+        "CARGO_PKG_VERSION_MAJOR": "2",
+        "CARGO_PKG_VERSION_MINOR": "0",
         "CARGO_PKG_VERSION_PATCH": "18",
     },
     proc_macro = True,
